@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/services.css') }}">
+</head>
+
+<body>
+    {% extends "base.html" %}
+
+    {% block content %}
+
+    <h2>Our Services</h2>
+
+    <div class="services-section">
+        <div class="service-item">
+            <img src="{{ url_for('static', filename='images/suite.jpg') }}" alt="Room Service">
+            <h3>24/7 Room Service</h3>
+            <p>Enjoy food, drinks, and more delivered to your room anytime by our professional staff.</p>
+        </div>
+    
+        <div class="service-item">
+            <img src="{{ url_for('static', filename='images/spa.jpg') }}" alt="Spa & Wellness">
+            <h3>Spa & Wellness</h3>
+            <p>Relax and unwind with our premium massages, steam baths, and beauty treatments.</p>
+        </div>
+    
+        <div class="service-item">
+            <img src="{{ url_for('static', filename='images/pool.jpg') }}" alt="Swimming Pool">
+            <h3>Swimming Pool</h3>
+            <p>Cool off in our luxurious, temperature-controlled indoor and outdoor pools.</p>
+        </div>
+    
+        <div class="service-item">
+            <img src="{{ url_for('static', filename='images/grandhall.jpg') }}" alt="Conference Halls">
+            <h3>Conference Facilities</h3>
+            <p>Book fully equipped conference halls with modern tech and flexible setups for meetings, seminars, and events.</p>
+        </div>
+    
+        <div class="service-item">
+            <img src="{{ url_for('static', filename='images/dining.jpg') }}" alt="Fine Dining">
+            <h3>Fine Dining</h3>
+            <p>Indulge in gourmet meals, international cuisines, and chef specials at our elegant in-house restaurants.</p>
+        </div>
+    
+        <div class="service-item">
+            <img src="{{ url_for('static', filename='images/service6.jpg') }}" alt="Airport Shuttle">
+            <h3>Airport Shuttle</h3>
+            <p>Travel stress-free with our reliable pick-up and drop-off service to and from the airport.</p>
+        </div>
+    
+        <div class="service-item">
+            <img src="{{ url_for('static', filename='images/service7.jpg') }}" alt="Free Wi-Fi">
+            <h3>Free High-Speed Wi-Fi</h3>
+            <p>Stay connected with complimentary high-speed internet available in all rooms and public areas.</p>
+        </div>
+    
+        <div class="service-item">
+            <img src="{{ url_for('static', filename='images/Gym.jpg') }}" alt="Fitness Center">
+            <h3>Fitness Center</h3>
+            <p>Stay active with our modern gym featuring state-of-the-art equipment and personal trainers on request.</p>
+        </div>
+    </div>
+    
+
+    <footer>
+        <!-- Footer content here -->
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    {% endblock %}
+</body>
+
+</html>
+

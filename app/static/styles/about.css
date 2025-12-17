@@ -1,0 +1,103 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+/* General Styles for About Section */
+.about-us {
+    text-align: center;
+    padding: 40px 20px;
+    background-color: #f4f4f4;
+    margin-top: 30px;
+}
+
+.about-us h2 {
+    font-size: 28px;
+    color: #333;
+}
+
+.about-us p {
+    font-size: 18px;
+    color: #555;
+    margin-top: 10px;
+    line-height: 1.6;
+    max-width: 800px; /* Limit the width of the description */
+    margin-left: auto; /* Center the description */
+    margin-right: auto; /* Center the description */
+}
+
+/* About Details Layout */
+.about-details {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.about-image {
+    flex: 1;
+    padding: 20px;
+}
+
+.about-image img {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    border-radius: 8px;
+}
+
+.about-description {
+    flex: 1;
+    padding: 20px;
+    text-align: left;
+    max-width: 600px;
+}
+
+.about-description h3 {
+    font-size: 22px;
+    color: #333;
+    margin-top: 20px;
+}
+
+.about-description p, .about-description ul {
+    font-size: 16px;
+    color: #555;
+    margin-top: 10px;
+    line-height: 1.6;
+    max-width: 600px;  /* Limit the width of the text */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.about-description ul {
+    list-style-type: disc;
+    margin-left: 20px;
+}
+
+/* Responsive Design for About Section */
+@media (max-width: 768px) {
+    .about-details {
+        flex-direction: column;
+    }
+
+    .about-image {
+        margin-bottom: 20px;
+    }
+
+    .about-description {
+        text-align: center;
+    }
+}
+/* FOOTER STYLING */
+.site-footer {
+    width: 100%;
+    text-align: center;
+    padding: 15px 10px;
+    background-color: #fff;
+    color: #666;
+    font-size: 0.9rem;
+    border-top: 1px solid #ddd;
+    position: relative;
+    bottom: 0;
+}

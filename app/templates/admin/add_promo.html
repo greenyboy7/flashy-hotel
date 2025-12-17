@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add Promotion</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/add_promo.css') }}">
+</head>
+<body>
+    <h2>Add New Promotion</h2>
+
+    <form method="POST">
+        <label for="title">Title:</label>
+        <input type="text" id="title" name="title" required>
+
+        <label for="description">Description:</label>
+        <textarea id="description" name="description" required></textarea>
+
+        <label for="valid_until">Valid Until:</label>
+        <input type="date" id="valid_until" name="valid_until" required>
+
+        <label for="image">Image URL:</label>
+        <input type="text" id="image" name="image" required>
+
+        <button type="submit">Add Promotion</button>
+    </form>
+</body>
+</html>
+

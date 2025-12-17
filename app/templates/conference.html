@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Conferences & Halls | Flashy Hotel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/conference.css') }}">
+</head>
+<body>
+    {% extends "base.html" %}
+
+    {% block content %}
+    <section class="conference-section">
+        <h1>Conference Halls & Event Spaces</h1>
+        <div class="hall-grid">
+            {% for hall in conference_halls %}
+            <div class="hall-card">
+                <img src="{{ '/' + hall.image_path }}" alt="{{ hall.name }}">
+                <div class="hall-info">
+                    <h2>{{ hall.name }}</h2>
+                    <p><strong>Capacity:</strong> {{ hall.capacity }} people</p>
+                    <p><strong>Price per Day:</strong> KES {{ hall.price_per_day }}</p>
+                    <p>{{ hall.description }}</p>
+                    <ul class="amenities">
+                        {% for amenity in hall.amenities.split(',') %}
+                        <li>✔ {{ amenity.strip() }}</li>
+                        {% endfor %}
+                    </ul>
+                    <a href="/conference/book/{{ hall.id }}" class="book-btn">Book Now</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endblock %}
+</body>
+</html>

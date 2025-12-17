@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/about.css') }}">
+</head>
+<body>
+    {% extends "base.html" %}
+
+    {% block content %}
+    <section class="about-us">
+        <h2>About Our Hotel</h2>
+        <p>We are a luxurious hotel offering world-class services in a warm and welcoming environment. Our mission is to make every stay comfortable and memorable, whether you're here for a business trip or a relaxing vacation.</p>
+
+        <div class="about-details">
+            <div class="about-image">
+                <img src="{{ url_for('static', filename='images/hotel.jpg') }}" alt="Hotel Image">
+            </div>
+            <div class="about-description">
+                <h3>Our Mission</h3>
+                <p>We are committed to providing exceptional hospitality and creating unforgettable experiences for our guests. Our facilities are designed to ensure a perfect blend of comfort and luxury.</p>
+
+                <h3>Our Values</h3>
+                <ul>
+                    <li>Customer Satisfaction</li>
+                    <li>Excellence in Service</li>
+                    <li>Integrity and Transparency</li>
+                    <li>Sustainability</li>
+                </ul>
+
+                <h3>Our History</h3>
+                <p>Founded in 2005, our hotel has been serving guests from around the world. Over the years, we have grown and expanded our services, becoming one of the leading hotels in the region.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <p>&copy; 2025 FlashyHotel. All rights reserved.</p>
+    </footer>
+    
+
+    <!--<script src="{{ url_for('static', filename='js/about.js') }}"></script>-->
+    {% endblock %}
+</body>
+</html>
+
+

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage News & Updates</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/admin_news.css') }}">
+</head>
+<body>
+    <h1>News & Updates Management</h1>
+
+    <form method="POST" enctype="multipart/form-data" class="news-form">
+        <h2>Post a New Update</h2>
+        <input type="text" name="title" placeholder="News Title" required><br>
+        <textarea name="description" placeholder="Short Description" required></textarea><br>
+        <textarea name="content" placeholder="Full News Content" required></textarea><br>
+        <input type="file" name="image" accept="image/*"><br>
+        <button type="submit">Post News</button>
+    </form>
+
+    <hr>
+
+    <h2>Existing News Posts</h2>
+    <div class="news-list">
+        {% for news in news_posts %}
+        <div class="news-item">
+            <h3>{{ news.title }}</h3>
+            <p><strong>Date:</strong> {{ news.date_posted.strftime('%b %d, %Y %H:%M') }}</p>
+            <p><strong>Description:</strong> {{ news.description }}</p>
+            {% if news.image_path %}
+            <img src="{{ '/' + news.image_path }}" alt="News Image" width="200">
+            {% endif %}
+            <p><strong>Full Content:</strong> {{ news.content }}</p>
+        </div>
+        <hr>
+        {% endfor %}
+    </div>
+</body>
+</html>

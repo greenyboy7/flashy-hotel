@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking - Hotel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/booking.css') }}">
+</head>
+<body>
+    {% extends "base.html" %}
+
+    {% block content %}
+
+    <main>
+        <section id="booking">
+            <h2>Book Your Stay</h2>
+            <form id="booking-form">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="checkin">Check-in Date</label>
+                    <input type="date" id="checkin" name="checkin" required>
+                </div>
+                <div class="form-group">
+                    <label for="checkout">Check-out Date</label>
+                    <input type="date" id="checkout" name="checkout" required>
+                </div>
+                <label for="guests">Number of Guests</label>
+                <input type="number" id="guests" name="guests" min="1" required>
+                <div class="form-group">
+                    <label for="room">Room Type</label>
+                    <select id="room" name="room" required>
+                        <option value="deluxe">Deluxe Room</option>
+                        <option value="standard">Standard Room</option>
+                        <option value="suite">Executive Suite</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="special">Special Requests</label>
+                    <textarea id="special" name="special" rows="4"></textarea>
+                </div>
+                <p id="price-display"></p>
+                <button type="submit" class="btn">Submit Booking</button>
+            </form>
+        </section>
+
+        <!-- M-Pesa Payment Popup -->
+        <div id="payment-popup" style="display: none;">
+            <div class="popup-inner">
+                <h3>M-Pesa Payment</h3>
+                <p>Total Amount: <span id="popup-price"></span></p>
+                <input type="tel" id="mpesa-number" placeholder="Enter your M-Pesa number">
+                <button id="pay-now">Pay Now</button>
+                <button id="cancel-payment">Cancel</button>
+            </div>
+        </div>
+        <div id="payment-waiting-overlay" style="display: none;">
+            <div class="overlay-content">
+              <h2>Waiting for M-Pesa payment...</h2>
+              <img src="https://media.giphy.com/media/l3vR85PnGsBwu1PFK/giphy.gif" alt="M-Pesa Waiting" class="mpesa-gif">
+            </div>
+          </div>
+          
+          </div>          
+    </main>
+
+    <footer>
+        <p>&copy; 2025 FlashyHotel. All rights reserved.</p>
+    </footer>
+    <script src="{{ url_for('static', filename='js/booking.js') }}"></script>
+    {% endblock %}
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Conference Hall</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/conferenceB.css') }}">
+</head>
+<body>
+    <section class="booking-section">
+        <h1>Book {{ hall.name }}</h1>
+        <form id="conferenceBookingForm">
+            <input type="hidden" name="hall_id" value="{{ hall.id }}">
+
+            <label>Your Name</label>
+            <input type="text" name="name" required>
+
+            <label>Your Email</label>
+            <input type="email" name="email" required>
+
+            <label>Phone Number</label>
+            <input type="text" name="phone" required>
+
+            <label for="guests">Number of Guests</label>
+            <input type="number" id="guests" name="guests" min="1" required>
+
+            <label>Booking Date</label>
+            <input type="date" name="date" required>
+
+            <button type="submit">Confirm Booking</button>
+        </form>
+    </section>
+    <script src="{{ url_for('static', filename='js/conference_booking.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hotel News & Updates</title>
+    <link rel="stylesheet" href="/static/css/news.css">
+</head>
+<body>
+    {% extends "base.html" %}
+
+    {% block content %}
+    <section class="news-section">
+        <h1>Latest News & Updates</h1>
+        <div class="news-grid">
+            {% for news in news %}
+            <div class="news-card">
+                {% if news.image_path %}
+                <img src="{{ '/' + news.image_path }}" alt="News Image">
+                {% endif %}
+                <div class="news-content">
+                    <h2>{{ news.title }}</h2>
+                    <p class="news-date">{{ news.date_posted.strftime('%B %d, %Y') }}</p>
+                    <p class="news-desc">{{ news.description }}</p>
+                    <a href="/news/{{ news.id }}" class="read-more">Read More</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endblock %}
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hotel Menu</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles/menu.css') }}">
+</head>
+<body>
+  {% extends "base.html" %}
+
+  {% block content %}
+  <!-- Menu Section -->
+  <section id="menu">
+    <h2>Our Menu</h2>
+
+    <div class="menu-category">
+      <h3>Appetizers</h3>
+      <div class="menu-items">
+        <div class="menu-item">
+          <img src="{{ url_for('static', filename='images/bruschetta.jpg') }}" alt="Appetizer 1">
+          <h4>Bruschetta</h4>
+          <p>A delightful mix of tomatoes, basil, and olive oil.</p>
+          <p class="price">$6.99</p>
+        </div>
+        <div class="menu-item">
+          <img src="{{ url_for('static', filename='images/Stuffing Stuffed Mushrooms.jpg') }}" alt="Appetizer 2">
+          <h4>Stuffed Mushrooms</h4>
+          <p>Delicious mushrooms stuffed with cheese and herbs.</p>
+          <p class="price">$7.99</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-category">
+      <h3>Main Courses</h3>
+      <div class="menu-items">
+        <div class="menu-item">
+          <img src="{{ url_for('static', filename='images/salmon.jpg') }}" alt="Main Course 1">
+          <h4>Grilled Salmon</h4>
+          <p>Fresh salmon grilled to perfection with lemon and herbs.</p>
+          <p class="price">$18.99</p>
+        </div>
+        <div class="menu-item">
+          <img src="{{ url_for('static', filename='images/Ribeye Steak.jpg') }}" alt="Main Course 2">
+          <h4>Steak & Fries</h4>
+          <p>Juicy steak served with crispy fries and salad.</p>
+          <p class="price">$21.99</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-category">
+      <h3>Desserts</h3>
+      <div class="menu-items">
+        <div class="menu-item">
+          <img src="{{ url_for('static', filename='images/Chocolate Lava Cake.jpg') }}" alt="Dessert 1">
+          <h4>Chocolate Lava Cake</h4>
+          <p>Warm chocolate cake with a molten center.</p>
+          <p class="price">$8.99</p>
+        </div>
+        <div class="menu-item">
+          <img src="{{ url_for('static', filename='images/fruit-salad.jpg') }}" alt="Dessert 2">
+          <h4>Fruit Salad</h4>
+          <p>Fresh seasonal fruit served with a light syrup.</p>
+          <p class="price">$5.99</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-category">
+      <h3>Drinks</h3>
+      <div class="menu-items">
+        <div class="menu-item">
+          <img src="{{ url_for('static', filename='images/lemonade.jpg') }}" alt="Drink 1">
+          <h4>Fresh Lemonade</h4>
+          <p>A refreshing blend of lemon, mint, and ice.</p>
+          <p class="price">$4.99</p>
+        </div>
+        <div class="menu-item">
+          <img src="{{ url_for('static', filename='images/Mango.jpg') }}" alt="Drink 2">
+          <h4>Mango Smoothie</h4>
+          <p>A creamy smoothie made with ripe mangoes.</p>
+          <p class="price">$5.99</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 FlashyHotel. All rights reserved.</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/menu.js') }}"></script>
+  {% endblock %}
+</body>
+</html>

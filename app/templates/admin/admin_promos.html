@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manage Promotions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/admin_promos.css') }}">
+</head>
+<body>
+    <h2>Manage Promotions</h2>
+
+    <a href="{{ url_for('main_routes.add_promo') }}">➕ Add New Promotion</a>
+
+    {% if promos %}
+    <table>
+        <thead>
+            <tr>
+                <th>Image</th>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Valid Until</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for promo in promos %}
+                <tr>
+                    <td>
+                        {% if promo.image %}
+                            <img src="{{ url_for('static', filename='uploads/' ~ promo.image) }}" alt="Promo Image" width="100">
+                        {% else %}
+                            No image
+                        {% endif %}
+                    </td>
+                    <td>{{ promo.title }}</td>
+                    <td>{{ promo.description }}</td>
+                    <td>{{ promo.valid_until }}</td>
+                    <td>
+                        <a href="{{ url_for('main_routes.delete_promo', id=promo.id) }}" onclick="return confirm('Are you sure you want to delete this promotion?')">🗑️ Delete</a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p>No promotions available.</p>
+    {% endif %}
+</body>
+</html>
+
+

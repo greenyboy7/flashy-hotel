@@ -1,0 +1,96 @@
+/* Reset some styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(to right, #1c1c1c, #2e2e2e);
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.booking-section {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 30px 40px;
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
+    max-width: 500px;
+    width: 100%;
+    animation: fadeInUp 0.8s ease-out;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.booking-section h1 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 28px;
+    color: #facc15;
+    text-shadow: 1px 1px 5px #000;
+}
+
+form label {
+    display: block;
+    margin-top: 15px;
+    font-size: 15px;
+    color: #ddd;
+}
+
+form input[type="text"],
+form input[type="email"],
+form input[type="number"],
+form input[type="date"] {
+    width: 100%;
+    padding: 12px 15px;
+    margin-top: 5px;
+    border: none;
+    border-radius: 10px;
+    background-color: #333;
+    color: #fff;
+    outline: none;
+    transition: 0.3s;
+    font-size: 15px;
+}
+
+form input:focus {
+    background-color: #444;
+    box-shadow: 0 0 5px #facc15;
+}
+
+button[type="submit"] {
+    margin-top: 25px;
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(90deg, #facc15, #f59e0b);
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #111;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(250, 204, 21, 0.4);
+}
+
+/* Animation */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

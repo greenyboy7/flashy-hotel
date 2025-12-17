@@ -1,0 +1,51 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+.rooms-container {
+    display: flex; /* Use flex for horizontal layout */
+    justify-content: space-between;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.room-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    transition: transform 0.3s ease;
+    width: 30%; /* Adjust width for horizontal layout */
+}
+
+.room-card:hover {
+    transform: translateY(-5px);
+}
+
+.room-card img {
+    width: 80%; /* Make the images smaller */
+    height: 180px;
+    object-fit: cover;
+    border-radius: 50%; /* Circular corners */
+    margin-top: 15px;
+}
+
+.room-card h3 {
+    margin: 15px 0 5px;
+    font-size: 1.3rem;
+    color: #1f2937;
+}
+
+.room-card p {
+    padding: 0 15px;
+    color: #6b7280;
+}
+
+.room-card .price {
+    font-weight: bold;
+    margin-top: 10px;
+    color: #f59e0b;
+}

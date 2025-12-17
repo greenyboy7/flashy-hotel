@@ -1,0 +1,42 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f9f9f9;
+    padding: 30px;
+}
+
+.news-container {
+    max-width: 800px;
+    margin: auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #3182ce;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.news-date {
+    color: #718096;
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+}
+
+.news-image {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    margin-bottom: 20px;
+    border-radius: 8px;
+}
+
+.news-content {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #2d3748;
+}

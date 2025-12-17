@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Conference Bookings - Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/adminconference_bookings.css') }}">
+</head>
+<body>
+    <section class="admin-section">
+        <h1>Conference Bookings</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Hall</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Guests</th>
+                    <th>Date</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for booking in bookings %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ booking.hall_name }}</td>
+                    <td>{{ booking.full_name }}</td>
+                    <td>{{ booking.email }}</td>
+                    <td>{{ booking.phone }}</td>
+                    <td>{{ booking.guests }}</td>
+                    <td>{{ booking.date }}</td>
+                    <td>KES {{ booking.amount }}</td>
+                    <td>{{ booking.status }}</td>
+                    <td>
+                        <button class="confirm-btn" onclick="confirmBooking('{{ booking.id }}')">Confirm</button>
+                        <form method="POST" action="/admin/delete_booking/{{ booking.id }}" style="display:inline;">
+                            <button class="delete-btn" onclick="return confirm('Are you sure you want to delete this booking?');">
+                                Delete
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+    <script>
+        function confirmBooking(bookingId) {
+            if (confirm("Are you sure you want to confirm this booking?")) {
+                window.location.href = "/admin/confirm_booking/" + bookingId;
+            }
+        }
+
+        function deleteBooking(bookingId) {
+            if (confirm("Are you sure you want to delete this booking?")) {
+                window.location.href = "/admin/delete_booking/" + bookingId;
+            }
+        }
+    </script>
+</body>
+</html>
+

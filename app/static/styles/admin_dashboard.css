@@ -1,0 +1,135 @@
+/* Base Styles */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f4f6f9;
+  display: flex;
+}
+
+/* Sidebar */
+.admin-sidebar {
+  width: 250px;
+  background: #1f2937;
+  color: white;
+  min-height: 100vh;
+  padding: 20px 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+.sidebar-header {
+  text-align: center;
+  font-size: 1.5em;
+  margin-bottom: 30px;
+  color: #00dfc4;
+}
+
+.sidebar-nav {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar-nav li {
+  margin: 15px 0;
+}
+
+.sidebar-nav a {
+  display: flex;
+  align-items: center;
+  color: white;
+  text-decoration: none;
+  padding: 12px 20px;
+  transition: background 0.3s ease;
+}
+
+.sidebar-nav a i {
+  margin-right: 10px;
+}
+
+.sidebar-nav a:hover {
+  background: #374151;
+  border-left: 4px solid #00dfc4;
+  padding-left: 16px;
+}
+
+/* Main Content */
+.admin-content {
+  margin-left: 270px;
+  padding: 40px;
+  flex: 1;
+}
+
+.admin-content h1 {
+  margin-bottom: 20px;
+  color: #1f2937;
+}
+
+.admin-content h2 {
+  margin-top: 30px;
+  margin-bottom: 15px;
+  color: #111827;
+}
+
+/* Testimonials */
+.testimonial {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.05);
+}
+
+.testimonial-header {
+  font-weight: bold;
+  font-size: 1.1em;
+  margin-bottom: 10px;
+}
+
+.testimonial p {
+  margin: 10px 0;
+}
+
+.testimonial-image img {
+  width: 100px;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+
+/* Buttons */
+.testimonial-actions {
+  margin-top: 10px;
+}
+
+.approve-btn,
+.delete-btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  text-decoration: none;
+  margin-right: 10px;
+  font-size: 0.95em;
+}
+
+.approve-btn {
+  background-color: #22c55e;
+}
+
+.approve-btn:hover {
+  background-color: #16a34a;
+}
+
+.delete-btn {
+  background-color: #ef4444;
+}
+
+.delete-btn:hover {
+  background-color: #dc2626;
+}
+
+.no-pending {
+  color: #555;
+  margin-top: 10px;
+  font-style: italic;
+}

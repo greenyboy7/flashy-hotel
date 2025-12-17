@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Manage Bookings</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/admin_bookings.css') }}">
+</head>
+<body>
+    <h2>Manage Bookings</h2>
+
+    <a href="{{ url_for('main_routes.export_bookings_pdf') }}" class="btn">Export as PDF</a>
+
+    {% if bookings %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Customer</th>
+                    <th>Email</th>
+                    <th>Check-in</th>
+                    <th>Check-out</th>
+                    <th>Room Type</th>
+                    <th>Guests</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for booking in bookings %}
+                <tr>
+                    <td>{{ booking.name }}</td>
+                    <td>{{ booking.email }}</td>
+                    <td>{{ booking.checkin }}</td>
+                    <td>{{ booking.checkout }}</td>
+                    <td>{{ booking.room_type }}</td>
+                    <td>{{ booking.guests }}</td>
+                    <td class="status-{{ booking.status | lower }}">{{ booking.status }}</td>
+                    <td>
+                        <a href="{{ url_for('main_routes.confirm_bookings', id=booking.id) }}" class="btn confirm">Confirm</a>
+                        <button class="btn delete" onclick="confirmDelete('{{ booking.id }}')">Delete</button>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No bookings found.</p>
+    {% endif %}
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content">
+            <p>Are you sure you want to delete this booking?</p>
+            <div>
+                <a href="#" id="confirmDeleteBtn" class="btn confirm">Yes</a>
+                <button class="btn delete" onclick="closeModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    
+    <script>
+        function confirmDelete(id) {
+            const modal = document.getElementById('deleteModal');
+            const confirmBtn = document.getElementById('confirmDeleteBtn');
+            confirmBtn.href = `/admin/booking/delete/${id}`;
+            modal.style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('deleteModal').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('deleteModal');
+            if (event.target === modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+</body>
+</html>
+
+

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles/admin_dashboard.css') }}">
+</head>
+<body>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ category }}">
+        {{ message }}
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+
+  <!-- Admin Sidebar -->
+  <div class="admin-sidebar">
+    <div class="sidebar-header">
+      <h2>FlashyHotel Admin</h2>
+    </div>
+    <ul class="sidebar-nav">
+      <li><a href="{{ url_for('main_routes.admin_dashboard') }}">Dashboard</a></li>
+      <li><a href="{{ url_for('main_routes.admin_promos') }}">Manage Promotions</a></li>
+      <li><a href="{{ url_for('main_routes.admin_bookings') }}">View Bookings</a></li>
+      <li><a href="{{ url_for('main_routes.admin_register') }}">Register Admin</a></li>
+      <li><a href="{{ url_for('main_routes.admin_news') }}">News & Updates</a></li>
+      <li><a href="{{ url_for('main_routes.admin_conference_bookings') }}">Manage conference bookings</a></li>
+      <li><a href="{{ url_for('main_routes.admin_logout') }}">Logout</a></li>
+    </ul>
+  </div>
+
+  <!-- Admin Dashboard Content -->
+  <div class="admin-content">
+    <h1>Welcome, {{ session.admin_username }}</h1>
+
+    <h2>Pending Testimonials</h2>
+
+    {% if pending_testimonials %}
+      <div class="testimonial-list">
+        {% for t in pending_testimonials %}
+          <div class="testimonial">
+            <div class="testimonial-header">
+              <strong>{{ t.customer_name }}</strong> — {{ t.rating }} ⭐
+            </div>
+            <p>{{ t.message }}</p>
+
+            {% if t.image_path %}
+              <div class="testimonial-image">
+                <img src="{{ url_for('static', filename=t.image_path) }}" alt="Customer image">
+              </div>
+            {% endif %}
+
+            <div class="testimonial-actions">
+              <a href="{{ url_for('main_routes.approve_testimonial', testimonial_id=t.id) }}" class="approve-btn">Approve</a>
+              <a href="{{ url_for('main_routes.delete_testimonial', testimonial_id=t.id) }}" class="delete-btn" onclick="return confirm('Are you sure you want to delete this testimonial?');">Delete</a>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="no-pending">✅ No pending testimonials to review.</p>
+    {% endif %}
+  </div>
+
+</body>
+</html>

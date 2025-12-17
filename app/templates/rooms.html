@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashy Hotel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/rooms.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    {% extends "base.html" %}
+
+    {% block content %}
+
+    <!-- Rooms Section -->
+    <section id="rooms">
+        <h2>Rooms Available</h2>
+        <div class="rooms-container">
+            <div class="room-card">
+                <img src="{{ url_for('static', filename='images/double.jpg') }}" alt="Deluxe Room">
+                <h3>Double Room</h3>
+                <p>Spacious, elegant, and perfect for luxury stays.</p>
+                <p class="price">$120 / night</p>
+                <a href="{{ url_for('main_routes.booking') }}" class="btn">Book Now</a>
+            </div>
+            <div class="room-card">
+                <img src="{{ url_for('static', filename='images/single.jpg') }}" alt="Standard Room">
+                <h3>Standard-Single Room</h3>
+                <p>Comfortable and budget-friendly with modern amenities.</p>
+                <p class="price">$85 / night</p>
+                <a href="{{ url_for('main_routes.booking') }}" class="btn">Book Now</a>
+            </div>
+            <div class="room-card">
+                <img src="{{ url_for('static', filename='images/suite.jpg') }}" alt="Suite Room">
+                <h3>Executive Suite</h3>
+                <p>Exclusive suite with private lounge and top-tier service.</p>
+                <p class="price">$200 / night</p>
+                <a href="{{ url_for('main_routes.booking') }}" class="btn">Book Now</a>
+            </div>
+        </div>
+    </section>
+    {% endblock %}
+</body>
+
+</html>

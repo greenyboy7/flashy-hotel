@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food and Drinks Available</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/food&drinks.css') }}">
+</head>
+<body> 
+      {% extends "base.html" %}
+
+    {% block content %}
+      <!-- Page Heading -->
+    <h2 style="margin-top: 20px; color: #333;">Food and Drinks Available</h2>
+
+    <!-- Food Items Section -->
+    <div class="food-drinks-section">
+        <div class="food-item">
+            <img src="{{ url_for('static', filename='images/chinese-beef.jpg') }}" alt="Chinese Beef">
+            <h3>Chinese Beef</h3>
+            <button class="order-btn">Order Now</button>
+        </div>
+        <div class="food-item">
+            <img src="{{ url_for('static', filename='images/Barbequed Beef Ribs.jpg') }}" alt="Beef Ribs">
+            <h3>Beef Ribs</h3>
+            <button class="order-btn">Order Now</button>
+        </div>
+        <!-- Add more food items -->
+    </div>
+
+    <!-- Drinks Items Section -->
+    <div class="food-drinks-section">
+        <div class="drink-item">
+            <img src="{{ url_for('static', filename='images/drink1.jpg') }}" alt="Fresh Juice">
+            <h3>Fresh Juice</h3>
+            <button class="order-btn">Order Now</button>
+        </div>
+        <div class="drink-item">
+            <img src="{{ url_for('static', filename='images/drink2.jpg') }}" alt="Cocktail">
+            <h3>Cocktail</h3>
+            <button class="order-btn">Order Now</button>
+        </div>
+        <!-- Add more drink items -->
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <p>&copy; 2025 FlashyHotel. All rights reserved.</p>
+    </footer>
+    
+
+    <!-- Optional JS -->
+    <script src="{{ url_for('static', filename='js/food&drinks.js') }}"></script>
+    {% endblock %}
+</body>
+</html>

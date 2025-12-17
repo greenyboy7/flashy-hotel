@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Leisure & Recreation - Flashy Hotel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/leisure.css') }}">
+</head>
+<body>
+    {% extends "base.html" %}
+
+    {% block content %}
+    <header>
+        <h1>Leisure & Recreation</h1>
+        <p>Unwind, relax, and enjoy the best we have to offer</p>
+    </header>
+
+    <section class="activity">
+        <img src="{{ url_for('static', filename='images/spa.jpg') }}" alt="Luxury Spa">
+        <div class="desc">
+            <h2>Luxury Spa</h2>
+            <p>Step into a haven of peace at our luxury spa. Indulge in personalized treatments delivered by expert therapists using natural, soothing products. Whether you choose a deep tissue massage or a refreshing facial, you'll leave feeling refreshed, recharged, and radiant.</p>
+        </div>
+    </section>
+
+    <section class="activity reverse">
+        <img src="{{ url_for('static', filename='images/pool.jpg') }}" alt="Infinity Pool">
+        <div class="desc">
+            <h2>Infinity Pool</h2>
+            <p>Unwind by our sparkling infinity pool overlooking lush landscapes. Whether you prefer a leisurely swim or soaking in the sun on a lounger with a cocktail in hand, our pool area offers a serene escape with top-tier service and ambiance.</p>
+        </div>
+    </section>
+
+    <section class="activity">
+        <img src="{{ url_for('static', filename='images/gym.jpg') }}" alt="Fitness Center">
+        <div class="desc">
+            <h2>Fitness Center</h2>
+            <p>Challenge yourself in our modern fitness hub equipped with high-performance training machines, free weights, and cardio stations. Whether you're maintaining your routine or exploring a new fitness goal, this space supports your every move.</p>
+        </div>
+    </section>
+
+    <section class="activity reverse">
+        <img src="{{ url_for('static', filename='images/garden.jpg') }}" alt="Botanical Gardens">
+        <div class="desc">
+            <h2>Botanical Gardens</h2>
+            <p>Explore a world of tranquility in our botanical gardens. Stroll through vibrant floral landscapes, exotic trees, and peaceful walkways. It's the ideal setting for mindful meditation, quiet reading, or simply admiring the beauty of nature.</p>
+        </div>
+    </section>
+
+    <section class="activity">
+        <img src="{{ url_for('static', filename='images/kids adventure.jpg') }}" alt="Kids' Adventure Zone">
+        <div class="desc">
+            <h2>Kids' Adventure Zone</h2>
+            <p>Let the little ones explore a world of excitement in our supervised Kids’ Adventure Zone. From colorful slides to climbing nets and interactive games, it’s a safe and fun-filled space designed to keep children engaged and smiling all day.</p>
+        </div>
+    </section>
+    {% endblock %}
+</body>
+</html>
+

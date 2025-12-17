@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Gallery - FlashyHotel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/gallery.css') }}">
+</head>
+<body>
+    {% extends "base.html" %}
+
+    {% block content %}
+    <main>
+        <section class="gallery-section">
+            <h2>Our Gallery</h2>
+            
+            <!-- Category Filters -->
+            <div class="gallery-filters">
+                <button class="filter-btn active" onclick="filterGallery('all')">All</button>
+                <button class="filter-btn" onclick="filterGallery('rooms')">Rooms</button>
+                <button class="filter-btn" onclick="filterGallery('food')">Food</button>
+                <button class="filter-btn" onclick="filterGallery('drinks')">Drinks</button>
+            </div>
+
+            <!-- Gallery Container -->
+            <div class="gallery-container">
+                {% set images = {
+                    'rooms': ['room1.jpg', 'room2.jpg', 'room3.jpg'],
+                    'food': ['food1.jpg', 'food2.jpg', 'food3.jpg'],
+                    'drinks': ['drink1.jpg', 'drink2.jpg', 'drink3.jpg']
+                } %}
+                
+                {% for category, img_list in images.items() %}
+                    <div class="gallery-category" id="{{ category }}">
+                        {% for img in img_list %}
+                            <div class="gallery-item {{ category }}">
+                                <img src="{{ url_for('static', filename='images/' + img) }}" alt="{{ category }} Image" onclick="openLightbox({{ loop.index0 }}, '{{ category }}')">
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- Lightbox Modal -->
+        <div id="lightboxModal" class="lightbox-modal">
+            <span class="close" onclick="closeLightbox()">&times;</span>
+            <div class="lightbox-content">
+                {% for category, img_list in images.items() %}
+                    {% for img in img_list %}
+                        <img src="{{ url_for('static', filename='images/' + img) }}" class="lightbox-slide {{ category }}">
+                    {% endfor %}
+                {% endfor %}
+                <a class="prev" onclick="changeSlide(-1)">&#10094;</a>
+                <a class="next" onclick="changeSlide(1)">&#10095;</a>
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/gallery.js') }}"></script>
+    {% endblock %} 
+</body>
+</html>
+
+
