@@ -1,9 +1,16 @@
-html,
-body {
+/* Reset */
+* {
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
     width: 100%;
-    max-width: 100%;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
     overflow-x: hidden;
 }
 
@@ -14,7 +21,7 @@ body {
     width: 90%;
     max-width: 850px;
     margin: 50px auto;
-    padding: 40px 45px;
+    padding: 50px 20px;
     background: #ffffff;
     border-radius: 16px;
     box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
