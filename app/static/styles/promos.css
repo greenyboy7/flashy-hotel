@@ -1,104 +1,407 @@
+
+/* ---------------------------------------------------------
+   Page / Content Layout
+   --------------------------------------------------------- */
+html {
+    min-height: 100%;
+}
 body {
-    font-family: 'Poppins', sans-serif;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
-  }
-/* General Styles for Promotions Page */
-.promotions {
-    text-align: center;
-    padding: 40px 20px;
-    background-color: #f4f4f4;
-    margin-top: 30px;
+
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    font-family: 'Poppins', sans-serif;
 }
+.promotions {
+    width: 100%;
+    min-height: calc(100vh - 150px);
+
+    padding: 70px 5%;
+
+    background: #f8f7f4;
+
+    text-align: center;
+
+    box-sizing: border-box;
+}
+
+
+/* ---------------------------------------------------------
+   Page Heading
+   --------------------------------------------------------- */
 
 .promotions h2 {
-    font-size: 28px;
-    color: #333;
-    margin-bottom: 30px;
+    margin: 0 0 45px;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 38px;
+    font-weight: 700;
+
+    color: #102a43;
+
+    letter-spacing: 0.5px;
 }
+
+.promotions h2::after {
+    content: "";
+
+    display: block;
+
+    width: 60px;
+    height: 3px;
+
+    margin: 15px auto 0;
+
+    background: #c9a227;
+
+    border-radius: 5px;
+}
+
+
+/* ---------------------------------------------------------
+   Promotions Grid
+   --------------------------------------------------------- */
 
 .promotions-grid {
+    width: 100%;
+    max-width: 1250px;
+
+    margin: 0 auto;
+
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 20px;
-    justify-content: center;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(300px, 1fr));
+
+    gap: 30px;
+
+    align-items: stretch;
 }
 
+
+/* ---------------------------------------------------------
+   Promotion Card
+   --------------------------------------------------------- */
+
 .promo-card {
-    background-color: #fff;
-    border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    background: #ffffff;
+
+    border-radius: 14px;
+
     overflow: hidden;
+
     text-align: left;
-    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+
+    border: 1px solid rgba(16, 42, 67, 0.08);
+
+    box-shadow:
+        0 8px 25px rgba(16, 42, 67, 0.08);
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
 }
+
+
+/* ---------------------------------------------------------
+   Promotion Image
+   --------------------------------------------------------- */
 
 .promo-card img {
     width: 100%;
-    height: 200px;
+    height: 230px;
+
+    display: block;
+
     object-fit: cover;
+
+    transition: transform 0.5s ease;
 }
+
+.promo-card:hover img {
+    transform: scale(1.05);
+}
+
+
+/* ---------------------------------------------------------
+   Promotion Information
+   --------------------------------------------------------- */
 
 .promo-info {
-    padding: 20px;
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+
+    padding: 25px;
 }
+
 
 .promo-info h3 {
-    font-size: 24px;
-    color: #333;
-    margin-bottom: 10px;
+    margin: 0 0 12px;
+
+    font-size: 23px;
+    font-weight: 600;
+
+    color: #102a43;
 }
+
 
 .promo-info p {
-    font-size: 16px;
-    color: #555;
-    margin-bottom: 10px;
+    margin: 0 0 12px;
+
+    font-size: 15px;
+
+    line-height: 1.7;
+
+    color: #667085;
 }
+
 
 .promo-info strong {
-    color: #333;
+    color: #102a43;
+    font-weight: 600;
 }
 
-/* CTA Button Styles */
+
+/* ---------------------------------------------------------
+   Buy Now Button
+   --------------------------------------------------------- */
+
 .cta-button {
-    display: inline-block;
-    background-color: #4CAF50;
-    color: white;
-    padding: 10px 20px;
-    font-size: 16px;
-    border-radius: 5px;
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    align-self: flex-start;
+
+    margin-top: auto;
+    padding: 11px 24px;
+
+    background: #c9a227;
+
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 600;
+
     text-decoration: none;
-    margin-top: 10px;
-    transition: background-color 0.3s ease;
+
+    border-radius: 6px;
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
 }
+
 
 .cta-button:hover {
-    background-color: #45a049;
+    background: #a88418;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 6px 15px rgba(201, 162, 39, 0.25);
 }
 
-/* Hover effect for Promo Card */
+
+/* ---------------------------------------------------------
+   Card Hover
+   --------------------------------------------------------- */
+
 .promo-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    transform: translateY(-8px);
+
+    box-shadow:
+        0 18px 40px rgba(16, 42, 67, 0.14);
 }
 
-/* Responsive Design for Promotions Section */
-@media (max-width: 768px) {
+
+/* ---------------------------------------------------------
+   Special Offer Badge
+   --------------------------------------------------------- */
+
+.promo-card::before {
+    content: "SPECIAL OFFER";
+
+    position: absolute;
+
+    top: 15px;
+    left: 15px;
+
+    z-index: 2;
+
+    padding: 6px 12px;
+
+    background: #c9a227;
+
+    color: #ffffff;
+
+    border-radius: 4px;
+
+    font-size: 10px;
+    font-weight: 600;
+
+    letter-spacing: 1px;
+}
+
+
+/* ---------------------------------------------------------
+   No Promotions Message
+   --------------------------------------------------------- */
+
+.promotions-grid > p {
+    grid-column: 1 / -1;
+
+    padding: 50px 20px;
+
+    margin: 0;
+
+    color: #667085;
+
+    font-size: 16px;
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+/*
+   We only style YOUR promotions footer.
+   Navbar is completely untouched.
+*/
+
+.site-footer {
+    width: 100%;
+
+    margin: 0;
+
+    padding: 22px 15px;
+
+    background: #111827;
+
+    color: #ffffff;
+
+    text-align: center;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 14px;
+
+    box-sizing: border-box;
+}
+
+
+.site-footer p {
+    margin: 0;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   RESPONSIVE - TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .promotions {
+        padding: 55px 4%;
+    }
+
+    .promotions h2 {
+        font-size: 32px;
+    }
+
     .promotions-grid {
-        grid-template-columns: 1fr;
+        gap: 22px;
     }
 }
-/* FOOTER STYLING */
-footer {
-    width: 100%;
-    background-color: #f18f8f; /* or transparent if you want */
-    color: #fff;
-    text-align: center;
-    padding: 15px 10px;
-    font-size: 0.9rem;
-    box-sizing: border-box;
-    margin-top: 40px;
-    overflow-x: hidden;
+
+
+/* =========================================================
+   RESPONSIVE - MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    .promotions {
+        padding: 45px 18px;
+    }
+
+    .promotions h2 {
+        font-size: 28px;
+
+        margin-bottom: 35px;
+    }
+
+    .promotions-grid {
+        grid-template-columns: 1fr;
+
+        gap: 22px;
+    }
+
+    .promo-card img {
+        height: 210px;
+    }
+
+    .promo-info {
+        padding: 20px;
+    }
+
+    .promo-info h3 {
+        font-size: 21px;
+    }
+
+    .promo-info p {
+        font-size: 14px;
+    }
+
+    .cta-button {
+        width: 100%;
+
+        align-self: stretch;
+
+        padding: 12px;
+    }
+
+    .site-footer {
+        padding: 20px 12px;
+
+        font-size: 13px;
+    }
 }
 
+
+/* =========================================================
+   SMALL PHONES
+   ========================================================= */
+
+@media (max-width: 380px) {
+
+    .promotions {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .promotions h2 {
+        font-size: 25px;
+    }
+
+    .promo-card img {
+        height: 190px;
+    }
+}

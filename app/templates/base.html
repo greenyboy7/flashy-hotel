@@ -1,24 +1,57 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
-    <title>{% block title %}Flashy Hotel{% endblock %}</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <!-- CSS -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles/base.css') }}">
-    <!-- Font Awesome for icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <title>
+        {% block title %}Coral Crest Hotel{% endblock %}
+    </title>
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <!-- Base CSS -->
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='styles/base.css') }}"
+    >
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    >
+
+    {% block extra_css %}{% endblock %}
+
 </head>
+
+
 <body>
 
-    <!-- Navbar (reused across all pages) -->
+    <!-- Navbar -->
     {% include 'navbar.html' %}
 
-    <!-- Page-specific content -->
-    {% block content %}{% endblock %}
+
+    <!-- Main Content -->
+    <main class="page-content">
+
+        {% block content %}{% endblock %}
+
+    </main>
+
 
     <!-- JavaScript -->
-    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script
+        src="{{ url_for('static', filename='js/main.js') }}"
+    ></script>
+
+    {% block extra_js %}{% endblock %}
+
 </body>
+
 </html>

@@ -95,7 +95,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const rotatingText = document.getElementById("rotating-text");
   if (rotatingText) {
     const messages = [
-      "Welcome to Flashy Hotel",
+      "Welcome to Coral Crest Hotel",
       "Experience Luxury & Comfort",
       "Book Your Perfect Stay Today",
       "Enjoy Delicious Meals & Drinks",

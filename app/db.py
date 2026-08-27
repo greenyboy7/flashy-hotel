@@ -1,15 +1,27 @@
-import mysql.connector
-
+import psycopg2
+from psycopg2.extras import RealDictCursor
+cursor_factory=RealDictCursor
 def get_db_connection():
     try:
-        conn = mysql.connector.connect(
+        conn = psycopg2.connect(
             host="localhost",
-            user="root",
-            password="",
-            database="flashyhotel"
+            port=5432,
+            user="postgres",
+            password="Greenyboy.7!",
+            database="coralcrest",
+            cursor_factory=RealDictCursor
         )
         return conn
-    except mysql.connector.Error as err:
+
+    except psycopg2.Error as err:
         print(f"Database connection error: {err}")
         return None
 
+if __name__ == "__main__":
+    connection = get_db_connection()
+
+    if connection:
+        print("✅ Successfully connected to Coral Crest PostgreSQL database!")
+        connection.close()
+    else:
+        print("❌ Failed to connect to PostgreSQL.")

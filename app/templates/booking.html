@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Booking - Hotel</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='styles/booking.css') }}">
 </head>
+
 <body>
     {% extends "base.html" %}
 
@@ -39,7 +41,7 @@
                 <input type="number" id="guests" name="guests" min="1" required>
                 <div class="form-group">
                     <label for="room">Room Type</label>
-                    <select id="room" name="room" required>
+                    <select id="room" name="room_type" required>
                         <option value="deluxe">Deluxe Room</option>
                         <option value="standard">Standard Room</option>
                         <option value="suite">Executive Suite</option>
@@ -47,37 +49,86 @@
                 </div>
                 <div class="form-group">
                     <label for="special">Special Requests</label>
-                    <textarea id="special" name="special" rows="4"></textarea>
+                    <textarea id="special" name="special_requests" rows="4"></textarea>
                 </div>
                 <p id="price-display"></p>
                 <button type="submit" class="btn">Submit Booking</button>
             </form>
         </section>
-
         <!-- M-Pesa Payment Popup -->
         <div id="payment-popup" style="display: none;">
-            <div class="popup-inner">
-                <h3>M-Pesa Payment</h3>
-                <p>Total Amount: <span id="popup-price"></span></p>
-                <input type="tel" id="mpesa-number" placeholder="Enter your M-Pesa number">
-                <button id="pay-now">Pay Now</button>
-                <button id="cancel-payment">Cancel</button>
+
+            <div class="payment-popup-card">
+
+                <button type="button" id="cancel-payment" class="close-payment">
+                    ×
+                </button>
+
+                <h2>M-Pesa Payment</h2>
+
+                <p class="payment-amount">
+                    Total Amount:
+                    <strong id="popup-price">Ksh. 0.00</strong>
+                </p>
+
+                <label for="mpesa-number">
+                    M-Pesa Phone Number
+                </label>
+
+                <input type="tel" id="mpesa-number" placeholder="07XXXXXXXX" autocomplete="tel">
+
+                <button type="button" id="pay-now">
+                    Pay Now
+                </button>
+
             </div>
+
         </div>
+        <!-- M-Pesa Payment Waiting Overlay -->
         <div id="payment-waiting-overlay" style="display: none;">
-            <div class="overlay-content">
-              <h2>Waiting for M-Pesa payment...</h2>
-              <img src="https://media.giphy.com/media/l3vR85PnGsBwu1PFK/giphy.gif" alt="M-Pesa Waiting" class="mpesa-gif">
+
+            <div class="payment-waiting-card">
+
+                <div class="payment-animation">
+
+                    <div class="pulse-circle"></div>
+
+                    <div class="phone-icon">
+                        📱
+                    </div>
+
+                </div>
+
+                <h2>Waiting for Payment</h2>
+
+                <p class="waiting-main">
+                    Check your phone for the M-Pesa payment request.
+                </p>
+
+                <p class="waiting-sub">
+                    Enter your M-Pesa PIN to complete your booking.
+                </p>
+
+                <div class="loading-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <div class="payment-security">
+                    🔒 Secure M-Pesa Payment
+                </div>
+
             </div>
-          </div>
-          
-          </div>          
+
+        </div>
     </main>
 
     <footer>
-        <p>&copy; 2025 FlashyHotel. All rights reserved.</p>
+        <p>&copy; 2025 Coral Crest Hotel. All rights reserved.</p>
     </footer>
     <script src="{{ url_for('static', filename='js/booking.js') }}"></script>
     {% endblock %}
 </body>
+
 </html>

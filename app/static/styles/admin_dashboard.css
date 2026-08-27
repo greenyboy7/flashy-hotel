@@ -1,135 +1,389 @@
+/* =========================================
+   CORAL CREST HOTEL - ADMIN DASHBOARD
+   ========================================= */
+
 /* Base Styles */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-  margin: 0;
-  font-family: 'Segoe UI', sans-serif;
-  background-color: #f4f6f9;
-  display: flex;
+    margin: 0;
+    font-family: "Poppins", "Segoe UI", Tahoma, sans-serif;
+    background: #f5f7fa;
+    color: #374151;
+    min-height: 100vh;
 }
 
-/* Sidebar */
+/* =========================================
+   SIDEBAR
+   ========================================= */
+
 .admin-sidebar {
-  width: 250px;
-  background: #1f2937;
-  color: white;
-  min-height: 100vh;
-  padding: 20px 0;
-  position: fixed;
-  top: 0;
-  left: 0;
+    width: 260px;
+    height: 100vh;
+    min-height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    padding: 25px 0;
+    background: #111827;
+    color: #ffffff;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.08);
+    overflow-y: auto;
 }
 
+/* Sidebar Header */
 .sidebar-header {
-  text-align: center;
-  font-size: 1.5em;
-  margin-bottom: 30px;
-  color: #00dfc4;
+    padding: 0 20px;
+    margin-bottom: 35px;
+    text-align: center;
+    color: #d4a017;
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
 }
 
+/* Optional subtitle/logo text */
+.sidebar-header small {
+    display: block;
+    margin-top: 5px;
+    color: #9ca3af;
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* Navigation */
 .sidebar-nav {
-  list-style: none;
-  padding: 0;
+    list-style: none;
+    margin: 0;
+    padding: 0;
 }
 
 .sidebar-nav li {
-  margin: 15px 0;
+    margin: 5px 12px;
 }
 
+/* Navigation Links */
 .sidebar-nav a {
-  display: flex;
-  align-items: center;
-  color: white;
-  text-decoration: none;
-  padding: 12px 20px;
-  transition: background 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 18px;
+    border-radius: 8px;
+    border-left: 3px solid transparent;
+    color: #d1d5db;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background 0.25s ease,
+                color 0.25s ease,
+                border-color 0.25s ease;
 }
 
 .sidebar-nav a i {
-  margin-right: 10px;
+    width: 20px;
+    color: #9ca3af;
+    font-size: 16px;
+    text-align: center;
+    transition: color 0.25s ease;
 }
 
+/* Hover */
 .sidebar-nav a:hover {
-  background: #374151;
-  border-left: 4px solid #00dfc4;
-  padding-left: 16px;
+    background: #1f2937;
+    border-left-color: #d4a017;
+    color: #ffffff;
 }
 
-/* Main Content */
+.sidebar-nav a:hover i {
+    color: #d4a017;
+}
+
+/* Active Link */
+.sidebar-nav a.active {
+    background: rgba(212, 160, 23, 0.12);
+    border-left-color: #d4a017;
+    color: #ffffff;
+}
+
+.sidebar-nav a.active i {
+    color: #d4a017;
+}
+
+/* =========================================
+   MAIN CONTENT
+   ========================================= */
+
 .admin-content {
-  margin-left: 270px;
-  padding: 40px;
-  flex: 1;
+    min-height: 100vh;
+    margin-left: 260px;
+    padding: 40px;
 }
 
+/* Main Heading */
 .admin-content h1 {
-  margin-bottom: 20px;
-  color: #1f2937;
+    margin: 0 0 25px;
+    color: #111827;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
 }
 
+/* Section Heading */
 .admin-content h2 {
-  margin-top: 30px;
-  margin-bottom: 15px;
-  color: #111827;
+    margin: 35px 0 18px;
+    color: #1f2937;
+    font-size: 21px;
+    font-weight: 650;
 }
 
-/* Testimonials */
+/* =========================================
+   TESTIMONIALS
+   ========================================= */
+
 .testimonial {
-  background: white;
-  padding: 20px;
-  border-radius: 10px;
-  margin-bottom: 20px;
-  box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
 }
 
+.testimonial:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* Testimonial Header */
 .testimonial-header {
-  font-weight: bold;
-  font-size: 1.1em;
-  margin-bottom: 10px;
+    margin-bottom: 10px;
+    color: #1f2937;
+    font-size: 16px;
+    font-weight: 650;
 }
 
+/* Testimonial Text */
 .testimonial p {
-  margin: 10px 0;
+    margin: 10px 0;
+    color: #6b7280;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Testimonial Image */
+.testimonial-image {
+    margin-top: 15px;
 }
 
 .testimonial-image img {
-  width: 100px;
-  border-radius: 8px;
-  margin-top: 10px;
+    display: block;
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border: 3px solid #f3f4f6;
+    border-radius: 10px;
 }
 
-/* Buttons */
+/* =========================================
+   TESTIMONIAL ACTIONS
+   ========================================= */
+
 .testimonial-actions {
-  margin-top: 10px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
 }
 
+/* Shared Button Style */
 .approve-btn,
 .delete-btn {
-  padding: 8px 16px;
-  border: none;
-  border-radius: 6px;
-  color: white;
-  text-decoration: none;
-  margin-right: 10px;
-  font-size: 0.95em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 17px;
+    border: none;
+    border-radius: 7px;
+    color: #ffffff;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
 }
 
+/* Approve */
 .approve-btn {
-  background-color: #22c55e;
+    background: #16a34a;
 }
 
 .approve-btn:hover {
-  background-color: #16a34a;
+    background: #15803d;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(22, 163, 74, 0.2);
 }
 
+/* Delete */
 .delete-btn {
-  background-color: #ef4444;
+    background: #dc2626;
 }
 
 .delete-btn:hover {
-  background-color: #dc2626;
+    background: #b91c1c;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(220, 38, 38, 0.2);
 }
 
+/* =========================================
+   NO PENDING TESTIMONIALS
+   ========================================= */
+
 .no-pending {
-  color: #555;
-  margin-top: 10px;
-  font-style: italic;
+    margin-top: 15px;
+    padding: 20px;
+    border: 1px dashed #d1d5db;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #6b7280;
+    font-size: 14px;
+    font-style: italic;
+    text-align: center;
+}
+
+/* =========================================
+   SCROLLBAR
+   ========================================= */
+
+.admin-sidebar::-webkit-scrollbar {
+    width: 5px;
+}
+
+.admin-sidebar::-webkit-scrollbar-track {
+    background: #111827;
+}
+
+.admin-sidebar::-webkit-scrollbar-thumb {
+    background: #374151;
+    border-radius: 10px;
+}
+
+/* =========================================
+   TABLET
+   ========================================= */
+
+@media (max-width: 900px) {
+    .admin-sidebar {
+        width: 220px;
+    }
+
+    .admin-content {
+        margin-left: 220px;
+        padding: 30px 25px;
+    }
+}
+
+/* =========================================
+   MOBILE
+   ========================================= */
+
+@media (max-width: 700px) {
+    .admin-sidebar {
+        width: 100%;
+        height: auto;
+        min-height: auto;
+        position: relative;
+        padding: 18px 0;
+    }
+
+    .sidebar-header {
+        margin-bottom: 18px;
+        font-size: 1.3rem;
+    }
+
+    .sidebar-nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 5px;
+        padding: 0 10px;
+    }
+
+    .sidebar-nav li {
+        margin: 0;
+    }
+
+    .sidebar-nav a {
+        padding: 10px 12px;
+        border-left: none;
+        border-bottom: 3px solid transparent;
+        font-size: 13px;
+    }
+
+    .sidebar-nav a:hover,
+    .sidebar-nav a.active {
+        border-left-color: transparent;
+        border-bottom-color: #d4a017;
+    }
+
+    .admin-content {
+        margin-left: 0;
+        padding: 25px 15px;
+    }
+
+    .admin-content h1 {
+        font-size: 24px;
+    }
+
+    .admin-content h2 {
+        font-size: 19px;
+    }
+}
+
+/* =========================================
+   SMALL PHONES
+   ========================================= */
+
+@media (max-width: 480px) {
+    .sidebar-nav {
+        display: block;
+    }
+
+    .sidebar-nav li {
+        margin: 3px 10px;
+    }
+
+    .sidebar-nav a {
+        padding: 11px 15px;
+    }
+
+    .admin-content {
+        padding: 20px 12px;
+    }
+
+    .testimonial {
+        padding: 18px;
+    }
+
+    .testimonial-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .approve-btn,
+    .delete-btn {
+        width: 100%;
+    }
 }

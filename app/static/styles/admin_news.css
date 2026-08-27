@@ -1,47 +1,229 @@
-body {
-    font-family: Arial, sans-serif;
-    margin: 20px;
-    background: #f8f9fa;
-    color: #333;
+/* =========================================
+   CORAL CREST HOTEL - NEWS MANAGEMENT
+   ========================================= */
+
+* {
+    box-sizing: border-box;
 }
 
-h1, h2 {
-    color: #0066cc;
+html,
+body {
+    margin: 0;
+    padding: 0;
 }
+
+body {
+    font-family: "Poppins", "Segoe UI", Tahoma, Arial, sans-serif;
+    background: #f5f7fa;
+    color: #374151;
+    padding: 40px;
+    min-height: 100vh;
+}
+
+/* =========================================
+   HEADINGS
+   ========================================= */
+
+h1,
+h2 {
+    color: #1f2937;
+    font-weight: 700;
+}
+
+h1 {
+    margin: 0 0 25px;
+    font-size: 30px;
+    letter-spacing: -0.4px;
+}
+
+h2 {
+    margin: 30px 0 18px;
+    font-size: 21px;
+}
+
+/* =========================================
+   NEWS FORM
+   ========================================= */
 
 .news-form {
-    background: #fff;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 0 10px #ccc;
-    margin-bottom: 30px;
+    width: 100%;
+    max-width: 750px;
+    margin: 0 auto 35px;
+    padding: 30px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
 }
 
+/* Form Inputs */
 .news-form input[type="text"],
 .news-form textarea {
+    display: block;
     width: 100%;
-    margin-bottom: 10px;
-    padding: 10px;
-    font-size: 16px;
+    padding: 13px 14px;
+    margin-bottom: 18px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #1f2937;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.25s ease,
+                box-shadow 0.25s ease;
 }
 
+.news-form input[type="text"]::placeholder,
+.news-form textarea::placeholder {
+    color: #9ca3af;
+}
+
+.news-form input[type="text"]:focus,
+.news-form textarea:focus {
+    border-color: #d4a017;
+    box-shadow: 0 0 0 3px rgba(212, 160, 23, 0.12);
+}
+
+.news-form textarea {
+    min-height: 180px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+/* =========================================
+   SUBMIT BUTTON
+   ========================================= */
+
 .news-form button {
-    padding: 10px 20px;
-    background-color: #0066cc;
-    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
     border: none;
-    border-radius: 5px;
+    border-radius: 8px;
+    background: #d4a017;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
     cursor: pointer;
+    transition: all 0.25s ease;
 }
 
 .news-form button:hover {
-    background-color: #004999;
+    background: #b8860b;
+    transform: translateY(-1px);
+    box-shadow: 0 5px 15px rgba(212, 160, 23, 0.22);
 }
 
+.news-form button:active {
+    transform: translateY(0);
+}
+
+/* =========================================
+   NEWS ITEMS
+   ========================================= */
+
 .news-item {
-    background: #fff;
-    padding: 15px;
-    border-left: 5px solid #0066cc;
-    margin-bottom: 15px;
-    border-radius: 5px;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto 18px;
+    padding: 22px 25px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-left: 4px solid #d4a017;
+    border-radius: 10px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.05);
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.news-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.news-item h3 {
+    margin: 0 0 10px;
+    color: #1f2937;
+    font-size: 18px;
+    font-weight: 650;
+}
+
+.news-item p {
+    margin: 0;
+    color: #6b7280;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Links inside News Items */
+.news-item a {
+    color: #b8860b;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.news-item a:hover {
+    text-decoration: underline;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+
+@media (max-width: 768px) {
+    body {
+        padding: 25px 15px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    h2 {
+        font-size: 19px;
+    }
+
+    .news-form {
+        padding: 24px 20px;
+    }
+
+    .news-item {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 20px 10px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    h2 {
+        font-size: 18px;
+    }
+
+    .news-form {
+        padding: 20px 15px;
+        border-radius: 10px;
+    }
+
+    .news-form input[type="text"],
+    .news-form textarea {
+        font-size: 13px;
+    }
+
+    .news-form button {
+        width: 100%;
+    }
+
+    .news-item {
+        padding: 17px;
+        border-left-width: 3px;
+    }
 }

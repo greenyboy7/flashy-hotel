@@ -1,116 +1,550 @@
+/* =====================================================
+   GALLERY PAGE
+===================================================== */
+/* Prevent horizontal scrolling */
+html,
 body {
-    font-family: 'Poppins', sans-serif;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
-  }
-
-.gallery-section h2 {
-    text-align: center;
-    font-size: 2.5em;
-    margin-bottom: 40px;
-    color: #ff9900;
-    text-transform: uppercase;
-    letter-spacing: 3px;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
 }
 
-.gallery-filters {
+/* Make sure everything stays inside the viewport */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Gallery section */
+.gallery-section {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+/* Gallery container */
+.gallery-container {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+/* Gallery categories */
+.gallery-category {
+    width: 100%;
+    max-width: 100%;
+}
+
+/* Images must never exceed their container */
+.gallery-item {
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.gallery-item img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Lightbox should not create page width */
+.lightbox-modal {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.gallery-section {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 80px 30px;
+}
+
+
+/* =====================================================
+   GALLERY HEADER
+===================================================== */
+
+.gallery-header {
     text-align: center;
-    margin-bottom: 30px;
+    max-width: 700px;
+    margin: 0 auto 45px;
+}
+
+.gallery-label {
+    display: inline-block;
+    margin-bottom: 12px;
+
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+
+    text-transform: uppercase;
+    opacity: 0.7;
+}
+
+.gallery-header h1 {
+    margin: 0 0 15px;
+
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 700;
+
+    line-height: 1.1;
+}
+
+.gallery-header p {
+    margin: 0;
+
+    font-size: 16px;
+    line-height: 1.7;
+
+    opacity: 0.7;
+}
+
+
+/* =====================================================
+   FILTER BUTTONS
+===================================================== */
+
+.gallery-filters {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 45px;
+
+    flex-wrap: wrap;
 }
 
 .filter-btn {
-    background-color: transparent;
-    border: 2px solid #ff9900;
-    color: #ff9900;
-    padding: 10px 20px;
-    margin: 0 10px;
-    font-size: 1.1em;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+
+    background: transparent;
+
+    padding: 11px 25px;
+
+    border-radius: 30px;
+
+    font-size: 14px;
+    font-weight: 600;
+
     cursor: pointer;
-    border-radius: 25px;
-    transition: all 0.3s ease;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease;
 }
 
 .filter-btn:hover {
-    background-color: #ff9900;
-    color: white;
+    transform: translateY(-2px);
 }
 
 .filter-btn.active {
-    background-color: #ff9900;
-    color: white;
+    background: #111;
+    color: #fff;
+    border-color: #111;
 }
 
-.gallery-category {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px; /* Adds space between the image boxes */
-    justify-content: center;
-    margin-bottom: 40px;
+
+/* =====================================================
+   GALLERY GRID
+===================================================== */
+
+.gallery-container {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 18px;
 }
 
+
+/* =====================================================
+   GALLERY ITEM
+===================================================== */
+
+.gallery-item {
+    position: relative;
+
+    height: 280px;
+
+    overflow: hidden;
+
+    border-radius: 14px;
+
+    cursor: pointer;
+
+    background: #eee;
+}
 
 .gallery-item img {
-    width: 250px;
-    height: 170px;
-    object-fit: cover;
-    border-radius: 15px;
-    cursor: pointer;
-    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.gallery-item img:hover {
-    transform: scale(1.05);
-    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
-}
-
-/* Lightbox */
-.lightbox-modal {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0,0,0,0.9);
+
+    display: block;
+
+    object-fit: cover;
+
+    transition:
+        transform 0.6s ease,
+        filter 0.6s ease;
+}
+
+
+/* =====================================================
+   HOVER EFFECT
+===================================================== */
+
+.gallery-item:hover img {
+    transform: scale(1.08);
+    filter: brightness(0.75);
+}
+
+
+/* =====================================================
+   IMAGE OVERLAY
+===================================================== */
+
+.gallery-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
     justify-content: center;
     align-items: center;
+
+    opacity: 0;
+
+    background: rgba(0, 0, 0, 0.25);
+
+    transition: opacity 0.3s ease;
+
+    pointer-events: none;
+}
+
+.gallery-item:hover .gallery-overlay {
+    opacity: 1;
+}
+
+.gallery-overlay span {
+    padding: 10px 18px;
+
+    border: 1px solid rgba(255, 255, 255, 0.7);
+
+    border-radius: 30px;
+
+    color: #fff;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    backdrop-filter: blur(5px);
+}
+
+
+/* =====================================================
+   LIGHTBOX
+===================================================== */
+
+.lightbox-modal {
+    position: fixed;
+
+    inset: 0;
+
     z-index: 9999;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 40px;
+
+    background: rgba(0, 0, 0, 0.94);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease;
 }
 
-.lightbox-slide {
-    display: none;
-    max-width: 80%;
-    max-height: 80vh;
-    border-radius: 10px;
+.lightbox-modal.active {
+    opacity: 1;
+    visibility: visible;
 }
 
-.close {
+
+/* =====================================================
+   LIGHTBOX IMAGE
+===================================================== */
+
+.lightbox-content {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    pointer-events: none;
+}
+
+.lightbox-content img {
+    max-width: 90vw;
+    max-height: 85vh;
+
+    width: auto;
+    height: auto;
+
+    object-fit: contain;
+
+    border-radius: 8px;
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.5);
+
+    opacity: 1;
+
+    transition:
+        opacity 0.2s ease,
+        transform 0.3s ease;
+}
+
+
+/* =====================================================
+   CLOSE BUTTON
+===================================================== */
+
+.lightbox-close {
     position: absolute;
-    top: 20px;
+
+    top: 25px;
     right: 30px;
-    font-size: 35px;
-    color: white;
-    cursor: pointer;
-    z-index: 10000;
-}
 
-.prev, .next {
-    cursor: pointer;
-    position: absolute;
-    top: 50%;
-    padding: 12px;
-    color: white;
-    font-size: 30px;
-    user-select: none;
+    z-index: 10;
+
+    width: 48px;
+    height: 48px;
+
+    border: none;
+
     border-radius: 50%;
-    background-color: rgba(0,0,0,0.6);
-    transform: translateY(-50%);
+
+    background: rgba(255, 255, 255, 0.12);
+
+    color: #fff;
+
+    font-size: 32px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease;
 }
 
-.prev { left: 30px; }
-.next { right: 30px; }
+.lightbox-close:hover {
+    background: rgba(255, 255, 255, 0.25);
+
+    transform: rotate(90deg);
+}
 
 
+/* =====================================================
+   PREVIOUS / NEXT BUTTONS
+===================================================== */
 
+.lightbox-prev,
+.lightbox-next {
+    position: absolute;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    z-index: 10;
+
+    width: 55px;
+    height: 55px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.12);
+
+    color: #fff;
+
+    font-size: 28px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease;
+}
+
+.lightbox-prev {
+    left: 25px;
+}
+
+.lightbox-next {
+    right: 25px;
+}
+
+.lightbox-prev:hover {
+    background: rgba(255, 255, 255, 0.25);
+
+    transform:
+        translateY(-50%)
+        scale(1.08);
+}
+
+.lightbox-next:hover {
+    background: rgba(255, 255, 255, 0.25);
+
+    transform:
+        translateY(-50%)
+        scale(1.08);
+}
+
+
+/* =====================================================
+   IMAGE COUNTER
+===================================================== */
+
+.lightbox-counter {
+    position: absolute;
+
+    bottom: 25px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    color: #fff;
+
+    font-size: 14px;
+
+    padding: 8px 15px;
+
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, 0.12);
+
+    backdrop-filter: blur(5px);
+}
+
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 1000px) {
+
+    .gallery-container {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+    .gallery-item {
+        height: 250px;
+    }
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 700px) {
+
+    .gallery-section {
+        padding: 55px 18px;
+    }
+
+    .gallery-container {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 10px;
+    }
+
+    .gallery-item {
+        height: 210px;
+
+        border-radius: 10px;
+    }
+
+    .gallery-overlay {
+        display: none;
+    }
+
+    .lightbox-modal {
+        padding: 20px;
+    }
+
+    .lightbox-content img {
+        max-width: 95vw;
+        max-height: 80vh;
+    }
+
+    .lightbox-prev,
+    .lightbox-next {
+        width: 45px;
+        height: 45px;
+
+        font-size: 22px;
+    }
+
+    .lightbox-prev {
+        left: 10px;
+    }
+
+    .lightbox-next {
+        right: 10px;
+    }
+
+    .lightbox-close {
+        top: 15px;
+        right: 15px;
+
+        width: 42px;
+        height: 42px;
+
+        font-size: 27px;
+    }
+
+}
+
+
+/* =====================================================
+   SMALL PHONES
+===================================================== */
+
+@media (max-width: 430px) {
+
+    .gallery-container {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-item {
+        height: 260px;
+    }
+
+}

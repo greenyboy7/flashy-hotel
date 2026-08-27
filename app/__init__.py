@@ -1,41 +1,76 @@
 from flask import Flask
 from flask_login import LoginManager
-from app.config import Config
 from flask_mail import Mail
-from dotenv import load_dotenv
-import os
+from  dotenv import load_dotenv
 
-from app.routes import bp as main_routes
+from app.config import Config
 from app.models import Admin
 from app.db import get_db_connection
-from app.mpesa import lipa_na_mpesa 
+
+# Import blueprints
+from app.routes import (
+    main_bp,
+    auth_bp,
+    booking_bp,
+    payments_bp,
+    conference_bp,
+    admin_bp,
+    rooms_bp,
+    menu_bp,
+    promos_bp,
+    testimonials_bp,
+)
+
 load_dotenv()
+
 flask_mail = Mail()
 login_manager = LoginManager()
-login_manager.login_view = 'main_routes.admin_login'
+login_manager.login_view = "auth_routes.admin_login"   # We'll adjust this if needed.
+
 
 @login_manager.user_loader
 def load_user(admin_id):
     conn = get_db_connection()
-    cursor = conn.cursor(dictionary=True)
-    cursor.execute("SELECT * FROM admins WHERE id = %s", (admin_id,))
+    cursor = conn.cursor()
+
+    cursor.execute(
+        "SELECT * FROM admins WHERE id = %s",
+        (admin_id,)
+    )
+
     data = cursor.fetchone()
+
     cursor.close()
     conn.close()
 
     if data:
-        return Admin(id=data['id'], username=data['username'])
+        return Admin(
+            id=data["id"],
+            username=data["username"]
+        )
+
     return None
+
 
 def create_app():
     app = Flask(__name__)
+
     app.config.from_object(Config)
-    login_manager.init_app(app) 
+
+    login_manager.init_app(app)
     flask_mail.init_app(app)
-    app.register_blueprint(main_routes)
+
+    app.register_blueprint(main_bp)
+    app.register_blueprint(auth_bp)
+    app.register_blueprint(booking_bp)
+    app.register_blueprint(payments_bp)
+    app.register_blueprint(conference_bp)
+    app.register_blueprint(admin_bp)
+    app.register_blueprint(rooms_bp)
+    app.register_blueprint(menu_bp)
+    app.register_blueprint(promos_bp)
+    app.register_blueprint(testimonials_bp)
+
+   
 
     return app
-
-
-__all__ = ['mail']
-

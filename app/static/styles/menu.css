@@ -1,130 +1,402 @@
+/* =========================================================
+   CORAL CREST HOTEL
+   PREMIUM MENU
+   ========================================================= */
+html {
+    min-height: 100%;
+}
 body {
-    font-family: 'Poppins', sans-serif;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
-  }
-/* Modal Styles */
-.modal {
-    display: none; /* Initially hidden */
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.7); /* Semi-transparent background */
-    justify-content: center;
-    align-items: center;
-    z-index: 1000;
-}
 
-.modal-content {
-    position: relative;
-    max-width: 80%;
-    max-height: 80%;
-}
+    min-height: 100vh;
 
-.modal-img {
-    width: 100%;
-    height: auto;
-    border-radius: 10px;
-}
-
-.close-btn {
-    position: absolute;
-    top: 10px;
-    right: 20px;
-    font-size: 2rem;
-    color: #fff;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    transition: color 0.3s;
-}
-
-.close-btn:hover {
-    color: #f4b400;
-}
-
-/* Show the modal when added to the DOM */
-.modal.show {
-    display: flex;
-}
-
-/* Center the entire menu section */
-#menu {
-    padding: 40px 20px;
     display: flex;
     flex-direction: column;
-    align-items: center; /* Center contents horizontally */
-    justify-content: center; /* Optional: center vertically if needed */
-    flex-grow: 1;
-    text-align: center;
+
+    font-family: 'Poppins', sans-serif;
+}
+* {
+    box-sizing: border-box;
 }
 
-/* Menu header */
-#menu h2 {
-    text-align: center;
-    margin-bottom: 30px;
-    font-size: 2rem;
-    color: #333;
-}
-
-/* Center the menu-category headings */
-.menu-category h3 {
-    text-align: center;
-}
-
-/* Menu items grid stays the same */
-.menu-items {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 20px;
+#menu {
     width: 100%;
-    max-width: 1000px; /* Limit max width for better centering */
-    margin: 0 auto;     /* Center the grid within the page */
+    padding: 75px 5% 80px;
+
+    background: #f8f7f4;
+
+    text-align: center;
 }
 
+
+/* =========================================================
+   MENU HEADING
+   ========================================================= */
+
+.menu-heading {
+    max-width: 700px;
+    margin: 0 auto 60px;
+}
+
+.menu-subtitle {
+    display: block;
+
+    margin-bottom: 10px;
+
+    color: #c9a227;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    letter-spacing: 3px;
+}
+
+.menu-heading h2 {
+    margin: 0;
+
+    color: #102a43;
+
+    font-size: 42px;
+    font-weight: 700;
+
+    letter-spacing: 0.5px;
+}
+
+.menu-heading h2::after {
+    content: "";
+
+    display: block;
+
+    width: 60px;
+    height: 3px;
+
+    margin: 16px auto 20px;
+
+    background: #c9a227;
+
+    border-radius: 5px;
+}
+
+.menu-heading p {
+    margin: 0;
+
+    color: #667085;
+
+    font-size: 15px;
+
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   CATEGORY
+   ========================================================= */
+
+.menu-category {
+    width: 100%;
+    max-width: 1150px;
+
+    margin: 0 auto 65px;
+}
+
+.menu-category:last-child {
+    margin-bottom: 0;
+}
+
+.menu-category h3 {
+    display: inline-block;
+
+    position: relative;
+
+    margin: 0 0 30px;
+
+    color: #102a43;
+
+    font-size: 26px;
+    font-weight: 600;
+}
+
+.menu-category h3::after {
+    content: "";
+
+    display: block;
+
+    width: 38px;
+    height: 2px;
+
+    margin: 9px auto 0;
+
+    background: #c9a227;
+
+    border-radius: 5px;
+}
+
+
+/* =========================================================
+   MENU GRID
+   ========================================================= */
+
+.menu-items {
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 30px;
+}
+
+
+/* =========================================================
+   MENU CARD
+   ========================================================= */
 
 .menu-item {
-    background-color: #fff;
-    padding: 15px;
-    border-radius: 10px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-    transition: transform 0.3s ease;
-    
-    /* Center everything inside the card */
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
+
+    min-height: 220px;
+
+    overflow: hidden;
+
+    background: #ffffff;
+
+    border-radius: 14px;
+
+    border: 1px solid rgba(16, 42, 67, 0.07);
+
+    box-shadow:
+        0 8px 25px rgba(16, 42, 67, 0.07);
+
+    text-align: left;
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.menu-item:hover {
+    transform: translateY(-6px);
+
+    box-shadow:
+        0 18px 40px rgba(16, 42, 67, 0.13);
 }
 
 
-.menu-item:hover {
+/* =========================================================
+   IMAGE
+   ========================================================= */
+
+.menu-item img {
+    width: 45%;
+    min-width: 45%;
+
+    height: 220px;
+
+    object-fit: cover;
+
+    display: block;
+
+    transition: transform 0.5s ease;
+}
+
+.menu-item:hover img {
     transform: scale(1.05);
 }
 
-.menu-item img {
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
-    border-radius: 10px;
+
+/* =========================================================
+   ITEM INFORMATION
+   ========================================================= */
+
+.menu-item-info {
+    flex: 1;
+
+    display: flex;
+
+    flex-direction: column;
+
+    padding: 25px 22px;
 }
 
 .menu-item h4 {
-    font-size: 1.4rem;
-    margin: 15px 0 10px;
-    color: #333;
+    margin: 0 0 10px;
+
+    color: #102a43;
+
+    font-size: 20px;
+    font-weight: 600;
+
+    line-height: 1.4;
 }
 
 .menu-item p {
-    font-size: 1rem;
-    color: #777;
+    margin: 0;
+
+    color: #667085;
+
+    font-size: 14px;
+
+    line-height: 1.7;
 }
 
+
+/* =========================================================
+   PRICE
+   ========================================================= */
+
 .price {
-    font-weight: bold;
-    color: #f4b400;
-    font-size: 1.2rem;
+    margin-top: auto;
+
+    padding-top: 18px;
+
+    color: #c9a227;
+
+    font-size: 18px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.3px;
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.site-footer {
+    width: 100%;
+
+    margin-top: auto;
+
+    padding: 22px 15px;
+
+    background: #102a43;
+
+    color: #ffffff;
+
+    text-align: center;
+
+    font-size: 14px;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    #menu {
+        padding: 60px 4% 70px;
+    }
+
+    .menu-heading h2 {
+        font-size: 36px;
+    }
+
+    .menu-items {
+        gap: 22px;
+    }
+
+    .menu-item {
+        min-height: 200px;
+    }
+
+    .menu-item img {
+        height: 200px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 650px) {
+
+    #menu {
+        padding: 50px 18px 60px;
+    }
+
+    .menu-heading {
+        margin-bottom: 45px;
+    }
+
+    .menu-heading h2 {
+        font-size: 30px;
+    }
+
+    .menu-heading p {
+        font-size: 14px;
+    }
+
+    .menu-category {
+        margin-bottom: 50px;
+    }
+
+    .menu-category h3 {
+        font-size: 23px;
+    }
+
+    .menu-items {
+        grid-template-columns: 1fr;
+
+        gap: 20px;
+    }
+
+    .menu-item {
+        display: block;
+
+        min-height: auto;
+    }
+
+    .menu-item img {
+        width: 100%;
+        min-width: 100%;
+
+        height: 220px;
+    }
+
+    .menu-item-info {
+        padding: 22px;
+    }
+
+    .menu-item h4 {
+        font-size: 19px;
+    }
+
+    .menu-item p {
+        font-size: 14px;
+    }
+
+    .price {
+        padding-top: 15px;
+    }
+}
+
+
+/* =========================================================
+   SMALL PHONES
+   ========================================================= */
+
+@media (max-width: 380px) {
+
+    #menu {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .menu-heading h2 {
+        font-size: 27px;
+    }
+
+    .menu-item img {
+        height: 200px;
+    }
 }

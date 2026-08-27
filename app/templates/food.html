@@ -9,9 +9,9 @@
 <body> 
       {% extends "base.html" %}
 
-    {% block content %}
+      {% block content %}
       <!-- Page Heading -->
-    <h2 style="margin-top: 20px; color: #333;">Food and Drinks Available</h2>
+    <h2 class="page-title">Food and Drinks Available</h2>
 
     <!-- Food Items Section -->
     <div class="food-drinks-section">
@@ -45,12 +45,14 @@
 
     <!-- Footer -->
     <footer class="site-footer">
-        <p>&copy; 2025 FlashyHotel. All rights reserved.</p>
+        <p>&copy; 2025 Coral Crest Hotel. All rights reserved.</p>
     </footer>
     
 
     <!-- Optional JS -->
     <script src="{{ url_for('static', filename='js/food&drinks.js') }}"></script>
+
+    
     {% endblock %}
 </body>
 </html>

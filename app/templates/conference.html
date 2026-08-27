@@ -1,36 +1,145 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Conferences & Halls | Flashy Hotel</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles/conference.css') }}">
-</head>
-<body>
-    {% extends "base.html" %}
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conferences & Halls | Coral Crest Hotel</title>
 
-    {% block content %}
-    <section class="conference-section">
-        <h1>Conference Halls & Event Spaces</h1>
-        <div class="hall-grid">
-            {% for hall in conference_halls %}
-            <div class="hall-card">
-                <img src="{{ '/' + hall.image_path }}" alt="{{ hall.name }}">
-                <div class="hall-info">
-                    <h2>{{ hall.name }}</h2>
-                    <p><strong>Capacity:</strong> {{ hall.capacity }} people</p>
-                    <p><strong>Price per Day:</strong> KES {{ hall.price_per_day }}</p>
-                    <p>{{ hall.description }}</p>
-                    <ul class="amenities">
-                        {% for amenity in hall.amenities.split(',') %}
-                        <li>✔ {{ amenity.strip() }}</li>
-                        {% endfor %}
-                    </ul>
-                    <a href="/conference/book/{{ hall.id }}" class="book-btn">Book Now</a>
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='styles/conference.css') }}">
+
+</head>
+
+<body>
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="conference-section">
+
+<div class="conference-header">
+    <span class="section-label">CORAL CREST HOTEL</span>
+
+    <h1>Conference Halls & Event Spaces</h1>
+
+    <p>
+        Discover our elegant and flexible event spaces, designed for
+        conferences, meetings, seminars, weddings and corporate events.
+    </p>
+</div>
+
+
+<div class="hall-grid">
+
+    {% for hall in conference_halls %}
+
+    <article class="hall-card">
+
+        <!-- HALL IMAGE -->
+        <div class="hall-image">
+
+            {% if hall.image %}
+
+                <img
+                    src="{{ url_for('static', filename='images/' ~ hall.image) }}"
+                    alt="{{ hall.name }}"
+                    loading="lazy"
+                >
+
+            {% else %}
+
+                <div class="no-image">
+                    <span>Image unavailable</span>
                 </div>
-            </div>
-            {% endfor %}
+
+            {% endif %}
+
         </div>
-    </section>
-    {% endblock %}
+
+
+        <!-- HALL INFORMATION -->
+        <div class="hall-info">
+
+            <div class="hall-title">
+                <h2>{{ hall.name }}</h2>
+
+                {% if hall.status %}
+                    <span class="hall-status">
+                        {{ hall.status }}
+                    </span>
+                {% endif %}
+            </div>
+
+
+            <p class="hall-description">
+                {{ hall.description }}
+            </p>
+
+
+            <div class="hall-details">
+
+                <div class="detail-item">
+
+                    <span class="detail-label">
+                        Capacity
+                    </span>
+
+                    <strong>
+                        {{ hall.capacity }} People
+                    </strong>
+
+                </div>
+
+
+                <div class="detail-item">
+
+                    <span class="detail-label">
+                        Price Per Day
+                    </span>
+
+                    <strong>
+                        KES {{ "{:,.0f}".format(hall.price) }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <a
+                href="/conference/book/{{ hall.id }}"
+                class="book-btn"
+            >
+                Book This Hall
+                <span>→</span>
+            </a>
+
+        </div>
+
+    </article>
+
+    {% else %}
+
+    <div class="no-halls">
+
+        <h2>No Conference Halls Available</h2>
+
+        <p>
+            Conference halls are currently being updated.
+            Please check again later.
+        </p>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+</section>
+
+{% endblock %}
+
 </body>
 </html>

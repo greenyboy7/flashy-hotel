@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Flashy Hotel</title>
+  <title>Coral Crest Hotel</title>
 
   <!-- CSS -->
   <link rel="stylesheet" href="{{ url_for('static', filename='styles/index.css') }}"/>
   <!-- Add this in your base template or head section -->
   <!-- Font Awesome CDN -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
 </head>
 <body>
@@ -19,10 +19,10 @@
 {% block content %}
   <!-- Hero Section with Background -->
   <section class="hero-section" style="position: relative;">
-    <img src="{{ url_for('static', filename='images/background.jpg') }}" alt="Hotel Background" class="hero-bg">
+    <img src="{{ url_for('static', filename='images/background.png') }}" alt="Hotel Background" class="hero-bg">
     <div class="hero-overlay">
-      <h1 id="rotating-text">Welcome to Flashy Hotel</h1>
-      <a href="{{ url_for('main_routes.booking') }}" class="book-now-btn">Book Now</a>
+      <h1 id="rotating-text">Welcome to Coral Crest Hotel</h1>
+      <a href="{{ url_for('booking_routes.booking') }}" class="book-now-btn">Book Now</a>
     </div>
   </section>
 
@@ -32,16 +32,16 @@
       <img src="{{ url_for('static', filename='images/double.jpg') }}" alt="Rooms">
       <h3>Elegant Rooms</h3>
       <p>Experience comfort in our stylish rooms.</p>
-      <a href="{{ url_for('main_routes.rooms') }}">View Rooms</a>
+      <a href="{{ url_for('rooms_routes.rooms') }}">View Rooms</a>
     </div>
     <div class="highlight-card">
       <img src="{{ url_for('static', filename='images/dining.jpg') }}" alt="Dining">
       <h3>Fine Dining</h3>
       <p>Delicious meals crafted by expert chefs.</p>
-      <a href="{{ url_for('main_routes.menu') }}">See Menu</a>
+      <a href="{{ url_for('menu_routes.menu') }}">See Menu</a>
     </div>
     <div class="highlight-card">
-      <img src="{{ url_for('static', filename='images/grandhall.jpg') }}" alt="Events">
+      <img src="{{ url_for('static', filename='images/conference1.jpg') }}" alt="Events">
       <h3>Events & Conferences</h3>
       <p>Perfect venues for all your events.</p>
       <a href="{{ url_for('main_routes.services') }}">Our Services</a>
@@ -66,102 +66,234 @@
 
   <!-- Placeholder Sections -->
   <div class="box">
-     <section id="about"><h2>About Us</h2><p>Your dream destination for relaxation and indulgence.</p></section>
-     <section id="rooms"><h2>Rooms Available</h2></section>
-     <section id="booking"><h2>Book Your Stay</h2></section>
-     <section id="services"><h2>Our Services</h2></section>
-     <section id="menu"><h2>Menu</h2></section>
-     <section id="gallery"><h2>Gallery</h2></section>
-     <section id="food"><h2>Food & Drinks Gallery</h2></section>
+     <section id="about"><a href="{{ url_for('main_routes.about') }}"><h2>About Us</h2><p>Your dream destination for relaxation and indulgence.</p></a></section>
+     <section id="rooms"><a href="{{ url_for('rooms_routes.rooms') }}"><h2>Rooms Available</h2></a></section>
+     <section id="booking"><a href="{{ url_for('booking_routes.booking') }}"><h2>Book Your Stay</h2></a></section>
+     <section id="services"><a href="{{ url_for('main_routes.services') }}"><h2>Our Services</h2></a></section>
+     <section id="menu"><a href="{{ url_for('menu_routes.menu') }}"><h2>Menu</h2></a></section>
+     <section id="gallery"><a href="{{ url_for('main_routes.gallery') }}"><h2>Gallery</h2></a></section>
+     <section id="food"><a href="{{ url_for('main_routes.food') }}"><h2>Food & Drinks Gallery</h2></a></section>
      <section id="ads"><h2>Special Offers</h2></section>
-     <section id="contact"><h2>Contact Us</h2></section>
+     <section id="contact"><a href="{{ url_for('main_routes.contact') }}"><h2>Contact Us</h2></a></section>
   </div>
 
   <!-- Floating Testimonial Button -->
-  <div class="testimonial-float" onclick="openTestimonialModal()">
+<div class="testimonial-float" onclick="openTestimonialModal()">
     <span class="testimonial-icon">⭐</span>
     <span class="testimonial-text">Rate Us</span>
-  </div>
+</div>
 
-  <!-- Testimonial Pop-up Modal -->
-  <div id="testimonialModal" class="modal">
+
+<!-- Testimonial Pop-up Modal -->
+<div id="testimonialModal" class="modal">
+
     <div class="modal-content">
-      <span class="close">&times;</span>
-      <h2>Leave Your Testimonial</h2>
-      <form id="testimonialForm" action="{{ url_for('main_routes.submit_testimonial') }}" method="POST" enctype="multipart/form-data">
-        <label for="profile_image">Profile Image (optional)</label>
-        <input type="file" name="profile_image" id="profile_image" accept="image/*">
-        <input type="text" name="customer_name" placeholder="Your Name" required>
-        <textarea name="message" placeholder="Your Message" required></textarea>
 
-        <label>Rating:</label>
-        <div class="star-rating">
-          <span class="star" data-value="1">&#9733;</span>
-          <span class="star" data-value="2">&#9733;</span>
-          <span class="star" data-value="3">&#9733;</span>
-          <span class="star" data-value="4">&#9733;</span>
-          <span class="star" data-value="5">&#9733;</span>
+        <span class="close">&times;</span>
+
+        <h2>What Our Guests Say</h2>
+
+        <!-- ================================= -->
+        <!-- PREVIOUS CUSTOMER TESTIMONIALS -->
+        <!-- ================================= -->
+
+        <div class="testimonial-list-scroll">
+
+            {% if testimonials %}
+
+                {% for t in testimonials %}
+
+                    <div class="testimonial">
+
+                        <div class="testimonial-header">
+
+                            {% if t.profile_image %}
+                                <img
+                                    class="testimonial-img"
+                                    src="{{ url_for('static', filename='uploads/' ~ t.profile_image) }}"
+                                    alt="Customer Image"
+                                >
+                            {% else %}
+                                <div class="profile-initials">
+                                    {{ t.customer_name[0]|upper }}
+                                </div>
+                            {% endif %}
+
+
+                            <div class="testimonial-info">
+
+                                <strong>
+                                    {{ t.customer_name }}
+                                </strong>
+
+                                <!-- Rating -->
+                                <div class="stars">
+
+                                    {% for i in range(t.rating) %}
+                                        <span style="color: gold;">
+                                            &#9733;
+                                        </span>
+                                    {% endfor %}
+
+                                    {% for i in range(5 - t.rating) %}
+                                        <span style="color: #ccc;">
+                                            &#9733;
+                                        </span>
+                                    {% endfor %}
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Customer message -->
+                        <p class="testimonial-message">
+                            {{ t.message }}
+                        </p>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p class="no-testimonials">
+                    Be the first guest to leave a rating! ⭐
+                </p>
+
+            {% endif %}
+
         </div>
-        <input type="hidden" name="rating" id="ratingInput" required>
 
-        <button type="submit" class="submit-btn">Submit</button>
-      </form>
 
-      <div class="testimonial-list-scroll">
-        {% for t in testimonials %}
-          <div class="testimonial">
-            <div class="testimonial-header">
-              {% if t.image_path %}
-                <img class="testimonial-img" src="{{ url_for('static', filename='uploads/' ~ t.image) }}" alt="Customer Image" />
-              {% else %}
-                <div class="profile-initials">{{ t.customer_name[0]|upper }}</div>
-              {% endif %}
-              <div class="testimonial-info">
-                <strong>{{ t.customer_name }}</strong>
-                <div class="stars">
-                  {% for i in range(t.rating) %}
-                    <span style="color: gold;">&#9733;</span>
-                  {% endfor %}
-                  {% for i in range(5 - t.rating) %}
-                    <span style="color: #ccc;">&#9733;</span>
-                  {% endfor %}
+        <!-- ================================= -->
+        <!-- NEW TESTIMONIAL FORM -->
+        <!-- ================================= -->
+
+        <div class="new-testimonial">
+
+            <h2>Leave Your Testimonial</h2>
+
+            <form
+                id="testimonialForm"
+                action="{{ url_for('testimonials_routes.submit_testimonial') }}"
+                method="POST"
+                enctype="multipart/form-data"
+            >
+
+                <label for="profile_image">
+                    Profile Image (optional)
+                </label>
+
+                <input
+                    type="file"
+                    name="profile_image"
+                    id="profile_image"
+                    accept="image/*"
+                >
+
+
+                <input
+                    type="text"
+                    name="customer_name"
+                    placeholder="Your Name"
+                    required
+                >
+
+
+                <textarea
+                    name="message"
+                    placeholder="Your Message"
+                    required
+                ></textarea>
+
+
+                <label>
+                    Rating:
+                </label>
+
+                <div class="star-rating">
+
+                    <span
+                        class="star"
+                        data-value="1"
+                    >&#9733;</span>
+
+                    <span
+                        class="star"
+                        data-value="2"
+                    >&#9733;</span>
+
+                    <span
+                        class="star"
+                        data-value="3"
+                    >&#9733;</span>
+
+                    <span
+                        class="star"
+                        data-value="4"
+                    >&#9733;</span>
+
+                    <span
+                        class="star"
+                        data-value="5"
+                    >&#9733;</span>
+
                 </div>
-              </div>
-            </div>
-            <p class="testimonial-message">{{ t.message }}</p>
-          </div>
-        {% endfor %}
-      </div>
+
+
+                <input
+                    type="hidden"
+                    name="rating"
+                    id="ratingInput"
+                    required
+                >
+
+
+                <button
+                    type="submit"
+                    class="submit-btn"
+                >
+                    Submit
+                </button>
+
+            </form>
+
+        </div>
+
     </div>
-  </div>
+
+</div>
   
   <!-- Footer Section -->
-  <div class="footer-logo-section">
-    <img src="{{ url_for('static', filename='images/hotel logo.jpg') }}" alt="Flashy Hotel Logo" class="footer-logo">
-  </div>
+  <!--<div class="footer-logo-section">
+    <img src="{{ url_for('static', filename='images/hotel logo.jpg') }}" alt="Coral Crest Hotel Logo" class="footer-logo">
+  </div> !-->
 
   <footer class="footer">
     <div class="footer-content">
       <div class="footer-contact">
         <h3>Contact Us</h3>
-        <p>📍 Flashy Hotel, Beach Road, Mombasa, Kenya</p>
-        <p>📞 +254 712 345 678</p>
-        <p>✉️ info@flashyhotel.co.ke</p>
+        <p>📍 Coral Crest Hotel, Beach Road, Mombasa, Kenya</p>
+        <p>📞 +254 712 345 678</p>           
+        <p>✉️ info@coralcresthotel.co.ke</p>
       </div>
-
+            
       <div class="footer-social">
         <h3>Follow Us</h3>
         <div class="social-icons">
-          <a href="https://facebook.com/flashyhotel" target="_blank"><i class="fab fa-facebook-f"></i></a>
-          <a href="https://twitter.com/flashyhotel" target="_blank"><i class="fab fa-twitter"></i></a>
-          <a href="https://instagram.com/flashyhotel" target="_blank"><i class="fab fa-instagram"></i></a>
-          <a href="https://wa.me/254798912653" target="_blank"><i class="fab fa-whatsapp"></i></a>
+          <a href="https://facebook.com/coralcresthotel" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://twitter.com/coralcresthotel" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="https://instagram.com/coralcresthotel" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://wa.me/254798912653" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
         </div>
       </div>
     </div>
 
     <div class="footer-bottom">
-      <p>© 2025 Flashy Hotel. All Rights Reserved.</p>
+      <p>© 2025 Coral Crest Hotel. All Rights Reserved.</p>
     </div>
   </footer>
   <script src="{{ url_for('static', filename='js/index.js') }}"></script>

@@ -1,22 +1,22 @@
 <nav class="navbar">
-    <div class="logo">
-      <img src="{{ url_for('static', filename='images/hotel logo.jpg') }}" alt="FlashyHotel Logo" class="logo-icon">
-    </div>
+   <!--  <div class="logo">
+      <img src="{{ url_for('static', filename='images/hotel logo.jpg') }}" alt="Coral Crest Hotel Logo" class="logo-icon">
+    </div> !-->
     <div class="menu-toggle" id="menu-toggle">
       <i class="fas fa-bars"></i>
     </div>
     <ul class="nav-links" id="nav-links">
         <li><a href="{{ url_for('main_routes.index') }}">Home</a></li>  
       <li><a href="{{ url_for('main_routes.about') }}">About</a></li>
-      <li><a href="{{ url_for('main_routes.rooms') }}">Rooms</a></li>
-      <li><a href="{{ url_for('main_routes.conference') }}">Conferences</a></li>
-      <li><a href="{{ url_for('main_routes.booking') }}">Booking</a></li>
+      <li><a href="{{ url_for('rooms_routes.rooms') }}">Rooms</a></li>
+      <li><a href="{{ url_for('conference_routes.conference') }}">Conferences</a></li>
+      <li><a href="{{ url_for('booking_routes.booking') }}">Booking</a></li>
       <li><a href="{{ url_for('main_routes.services') }}">Services</a></li>
       <li><a href="{{ url_for('main_routes.leisure')}}">Leisure & Recreation</a></li>
-      <li><a href="{{ url_for('main_routes.menu') }}">Menu</a></li>
+      <li><a href="{{ url_for('menu_routes.menu') }}">Menu</a></li>
       <li><a href="{{ url_for('main_routes.gallery') }}">Gallery</a></li>
       <li><a href="{{ url_for('main_routes.food') }}">Food & Drinks</a></li>
-      <li><a href="{{ url_for('main_routes.promos') }}">Promos</a></li>
+      <li><a href="{{ url_for('promos_routes.promos') }}">Promos</a></li>
       <li><a href="{{ url_for('main_routes.contact') }}">Contact</a></li>
     </ul>
   </nav>

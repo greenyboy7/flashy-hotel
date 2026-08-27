@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Promotions</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles/promos.css') }}">
+</head>
+<body>
+
+  {% extends "base.html" %}
+
+{% block content %}
+
+<section class="promotions">
+
+    <h2>Our Latest Promotions</h2>
+
+    <div class="promotions-grid">
+
+        {% for promo in promos %}
+
+        <div class="promo-card">
+
+            <img
+                src="{{ url_for('static', filename=promo.image_url) }}"
+                alt="{{ promo.title }}"
+            >
+
+            <div class="promo-info">
+
+                <h3>{{ promo.title }}</h3>
+
+                <p>{{ promo.description }}</p>
+
+                <p>
+                    <strong>Valid until:</strong>
+                    {{ promo.valid_until.strftime('%B %d, %Y') }}
+                </p>
+
+                <a
+                    href="{{ url_for('booking_routes.booking') }}"
+                    class="cta-button"
+                >
+                    Buy Now
+                </a>
+
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <p>
+            No promotions available right now.
+            Please check back soon!
+        </p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<footer class="site-footer">
+    <p>
+        &copy; 2025 Coral Crest Hotel. All rights reserved.
+    </p>
+</footer>
+
+
+<script src="{{ url_for('static', filename='js/promos.js') }}"></script>
+
+{% endblock %}
+</body>
+</html>

@@ -1,113 +1,264 @@
+/* Bookings / Admin Table */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #f7f9fc;
-    color: #333;
-    padding: 30px;
+    margin: 0;
+    padding: 0;
 }
 
+body {
+    font-family: "Poppins", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: #f5f7fa;
+    color: #2d3748;
+    padding: 40px;
+}
+
+/* Page Heading */
 h2 {
+    margin: 0 0 30px;
+    color: #1f2937;
     text-align: center;
-    margin-bottom: 30px;
-    color: #222;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
 }
 
+/* Table Wrapper */
 table {
     width: 100%;
-    border-collapse: collapse;
-    margin: auto;
-    background-color: #fff;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-    border-radius: 8px;
+    margin: 20px auto 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
     overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
 }
 
-th, td {
-    padding: 15px 20px;
+/* Table Cells */
+th,
+td {
+    padding: 16px 18px;
     text-align: left;
-    border-bottom: 1px solid #eaeaea;
+    border-bottom: 1px solid #edf0f3;
+    white-space: nowrap;
 }
 
 th {
-    background-color: #003366;
-    color: white;
+    background: #1f2937;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
     text-transform: uppercase;
-    font-size: 14px;
-    letter-spacing: 1px;
-}
-
-tr:hover {
-    background-color: #f1f1f1;
+    letter-spacing: 0.8px;
 }
 
 td {
-    font-size: 15px;
+    color: #4b5563;
+    font-size: 14px;
+    font-weight: 400;
 }
 
-p {
-    text-align: center;
-    font-size: 18px;
-    margin-top: 50px;
-    color: #777;
+/* Remove border from last row */
+tr:last-child td {
+    border-bottom: none;
 }
+
+/* Row Hover */
+tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+tbody tr:hover {
+    background-color: #f9fafb;
+}
+
+/* Status Styles */
 .status-confirmed {
-    color: green;
-    font-weight: bold;
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #ecfdf3;
+    color: #15803d;
+    font-size: 12px;
+    font-weight: 600;
 }
 
 .status-pending {
-    color: orange;
-    font-weight: bold;
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #fff7ed;
+    color: #c2410c;
+    font-size: 12px;
+    font-weight: 600;
 }
 
 .status-cancelled {
-    color: red;
-    font-weight: bold;
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #fef2f2;
+    color: #dc2626;
+    font-size: 12px;
+    font-weight: 600;
 }
+
+/* Empty Message */
+p {
+    margin-top: 50px;
+    color: #6b7280;
+    font-size: 16px;
+    text-align: center;
+}
+
+/* Modal Background */
 .modal {
     display: none;
     position: fixed;
     z-index: 1000;
-    left: 0;
-    top: 0;
+    inset: 0;
     width: 100%;
     height: 100%;
-    overflow: auto;
-    background-color: rgba(0, 0, 0, 0.6);
-}
-
-.modal-content {
-    background-color: #fff;
-    margin: 15% auto;
     padding: 20px;
-    border-radius: 8px;
-    width: 300px;
-    text-align: center;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    overflow-y: auto;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(3px);
 }
 
+/* Modal Content */
+.modal-content {
+    width: 100%;
+    max-width: 380px;
+    margin: 12vh auto;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    animation: modalAppear 0.25s ease;
+}
+
+.modal-content h3 {
+    margin-top: 0;
+    color: #1f2937;
+    font-size: 20px;
+}
+
+.modal-content p {
+    margin: 10px 0 20px;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+/* Modal Animation */
+@keyframes modalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Buttons */
 .btn {
-    padding: 8px 15px;
+    display: inline-block;
+    padding: 9px 18px;
     margin: 10px 5px 0;
     border: none;
-    border-radius: 5px;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
     cursor: pointer;
-    font-weight: bold;
+    transition: all 0.25s ease;
 }
 
 .btn.confirm {
-    background-color: #28a745;
-    color: white;
+    background: #15803d;
+    color: #ffffff;
 }
 
 .btn.delete {
-    background-color: #dc3545;
-    color: white;
+    background: #dc2626;
+    color: #ffffff;
 }
 
-.btn:hover {
-    opacity: 0.9;
+.btn.confirm:hover {
+    background: #166534;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(21, 128, 61, 0.2);
 }
 
-table {
-    margin-top: 20px;
+.btn.delete:hover {
+    background: #b91c1c;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(220, 38, 38, 0.2);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+/* Responsive Table */
+@media (max-width: 1000px) {
+    body {
+        padding: 25px 15px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    th,
+    td {
+        padding: 13px 15px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    body {
+        padding: 20px 10px;
+    }
+
+    h2 {
+        font-size: 23px;
+        margin-bottom: 20px;
+    }
+
+    table {
+        margin-top: 15px;
+        border-radius: 10px;
+    }
+
+    th,
+    td {
+        padding: 12px;
+        font-size: 13px;
+    }
+
+    th {
+        font-size: 11px;
+    }
+
+    .modal-content {
+        margin: 20vh auto;
+        padding: 25px 20px;
+    }
+
+    .btn {
+        padding: 8px 15px;
+    }
 }

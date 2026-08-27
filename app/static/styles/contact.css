@@ -1,9 +1,12 @@
+html,
 body {
-    font-family: 'Poppins', sans-serif;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
-  }
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
 
 /* Contact Page Styles */
 #contact {
@@ -136,7 +139,7 @@ body {
 /* Footer */
 footer {
     width: 100%;
-    background-color: #f39a9a;
+    background-color: #111827;
     color: #eee;
     text-align: center;
     padding: 20px 10px;

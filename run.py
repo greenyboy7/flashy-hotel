@@ -1,31 +1,23 @@
 from app import create_app
 import threading
 import time
-import mysql.connector
 
+from app.db import get_db_connection
 app = create_app()
 
+if __name__ == "__main__":
+    app.run(debug=True)
 def cleanup_expired_bookings():
     while True:
         try:
-            conn = mysql.connector.connect(
-                host="localhost",
-                user="root",
-                password="",
-                database="flashyhotel"
-            )
+            conn = get_db_connection()
             cursor = conn.cursor()
 
-            # Delete pending conference bookings older than 5 minutes
+            # Delete pending conference bookings older than 1minute
             cursor.execute("""
-                DELETE FROM conference_bookings
-                WHERE status = 'Pending' AND created_at < NOW() - INTERVAL 5 MINUTE
-            """)
-
-            # Delete pending room bookings older than 5 minutes
-            cursor.execute("""
-                DELETE FROM bookings
-                WHERE status = 'Pending' AND created_at < NOW() - INTERVAL 5 MINUTE
+             DELETE FROM pending_payments
+            WHERE status = 'pending'
+             AND created_at < NOW() - INTERVAL '1 minute'
             """)
 
             conn.commit()

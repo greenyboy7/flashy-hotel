@@ -8,7 +8,7 @@
 <body>
     <h2>Manage Bookings</h2>
 
-    <a href="{{ url_for('main_routes.export_bookings_pdf') }}" class="btn">Export as PDF</a>
+    <a href="{{ url_for('auth_routes.export_bookings_pdf') }}" class="btn">Export as PDF</a>
 
     {% if bookings %}
         <table>
@@ -35,7 +35,7 @@
                     <td>{{ booking.guests }}</td>
                     <td class="status-{{ booking.status | lower }}">{{ booking.status }}</td>
                     <td>
-                        <a href="{{ url_for('main_routes.confirm_bookings', id=booking.id) }}" class="btn confirm">Confirm</a>
+                        <a href="{{ url_for('auth_routes.confirm_bookings', id=booking.id) }}" class="btn confirm">Confirm</a>
                         <button class="btn delete" onclick="confirmDelete('{{ booking.id }}')">Delete</button>
                     </td>
                 </tr>

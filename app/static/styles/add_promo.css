@@ -1,47 +1,156 @@
 /* add_promo.css */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
 body {
-    font-family: Arial, sans-serif;
     margin: 0;
-    padding: 20px;
-    background-color: #f4f4f9;
+    padding: 0;
 }
 
+body {
+    font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+    min-height: 100vh;
+    padding: 40px 20px;
+    background: #f5f7fa;
+    color: #2d3748;
+}
+
+/* Page Heading */
 h2 {
-    color: #333;
+    max-width: 650px;
+    margin: 0 auto 25px;
+    color: #1f2937;
+    font-size: 28px;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: -0.3px;
 }
 
+/* Promo Form */
 form {
-    max-width: 600px;
+    width: 100%;
+    max-width: 650px;
     margin: 0 auto;
-    padding: 20px;
-    background-color: #fff;
-    border-radius: 8px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    padding: 35px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
 }
 
+/* Form Labels */
 label {
     display: block;
     margin-bottom: 8px;
-    font-weight: bold;
+    color: #374151;
+    font-size: 14px;
+    font-weight: 600;
 }
 
-input, textarea {
+/* Inputs & Textarea */
+input,
+textarea {
     width: 100%;
-    padding: 10px;
-    margin-bottom: 20px;
-    border: 1px solid #ddd;
-    border-radius: 4px;
+    padding: 13px 14px;
+    margin-bottom: 22px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #1f2937;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+    transition: all 0.25s ease;
 }
 
+input::placeholder,
+textarea::placeholder {
+    color: #9ca3af;
+}
+
+input:focus,
+textarea:focus {
+    border-color: #b8860b;
+    box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.12);
+}
+
+textarea {
+    min-height: 140px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+/* Submit Button */
 button {
-    background-color: #4CAF50;
-    color: white;
-    padding: 10px 20px;
+    width: 100%;
+    padding: 13px 20px;
     border: none;
+    border-radius: 8px;
+    background: #b8860b;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
     cursor: pointer;
-    border-radius: 4px;
+    transition: all 0.3s ease;
 }
 
 button:hover {
-    background-color: #45a049;
+    background: #966f09;
+    transform: translateY(-1px);
+    box-shadow: 0 5px 15px rgba(184, 134, 11, 0.25);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* Date Inputs */
+input[type="date"] {
+    color: #374151;
+    cursor: pointer;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    body {
+        padding: 25px 15px;
+    }
+
+    h2 {
+        font-size: 24px;
+    }
+
+    form {
+        padding: 25px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 20px 10px;
+    }
+
+    h2 {
+        font-size: 22px;
+        margin-bottom: 20px;
+    }
+
+    form {
+        padding: 20px 15px;
+        border-radius: 10px;
+    }
+
+    input,
+    textarea {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    button {
+        padding: 12px;
+    }
 }

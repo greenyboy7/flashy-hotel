@@ -1,155 +1,502 @@
-body {
-    font-family: 'Poppins', sans-serif;
+* {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
-  }
+}
+
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+/* =========================================
+   CONFERENCE SECTION
+========================================= */
 
 .conference-section {
-    padding: 40px 5%;
-    background-color: #fff;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 70px 40px 90px;
+    color: #222;
 }
 
-.conference-section h1 {
+
+/* =========================================
+   HEADER
+========================================= */
+
+.conference-header {
+    max-width: 850px;
+    margin: 0 auto 60px;
     text-align: center;
-    font-size: 36px;
-    margin-bottom: 40px;
-    color: #333;
 }
+
+.conference-subtitle {
+    display: inline-block;
+    margin-bottom: 14px;
+    color: #b58b3a;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.conference-header h1 {
+    margin-bottom: 20px;
+    color: #222;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.conference-header p {
+    max-width: 720px;
+    margin: 0 auto;
+    color: #6d6d6d;
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   HALL GRID
+========================================= */
 
 .hall-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 30px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 35px;
+    width: 100%;
 }
 
+
+/* =========================================
+   HALL CARD
+========================================= */
+
 .hall-card {
-    background-color: #fafafa;
-    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
     overflow: hidden;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-    transition: transform 0.3s ease;
+
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 18px;
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
 }
 
 .hall-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-7px);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.12);
 }
 
-.hall-card img {
+
+/* =========================================
+   HALL IMAGE
+========================================= */
+
+.hall-image {
+    position: relative;
     width: 100%;
-    height: 200px;
-    object-fit: cover;
+    height: 330px;
+    overflow: hidden;
+    background: #f2f2f2;
 }
+
+.hall-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.6s ease;
+}
+
+.hall-card:hover .hall-image img {
+    transform: scale(1.06);
+}
+
+.hall-image-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.02),
+        rgba(0, 0, 0, 0.25)
+    );
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   HALL INFORMATION
+========================================= */
 
 .hall-info {
-    padding: 20px;
+    display: flex;
+    flex-direction: column;
+
+    padding: 30px;
+    flex: 1;
 }
 
 .hall-info h2 {
-    margin-top: 0;
-    font-size: 24px;
-    color: #006c8c;
-}
+    margin-bottom: 20px;
 
-.hall-info p {
-    margin: 8px 0;
-    color: #555;
-}
-
-.amenities {
-    list-style: none;
-    padding-left: 0;
-    margin-top: 10px;
-}
-
-.amenities li {
-    font-size: 14px;
-    color: #444;
-}
-
-.book-btn {
-    display: inline-block;
-    margin-top: 15px;
-    background-color: #006c8c;
-    color: #fff;
-    padding: 10px 18px;
-    text-decoration: none;
-    border-radius: 5px;
-    transition: background-color 0.3s;
-}
-
-.book-btn:hover {
-    background-color: #00516b;
-}
-
-/* === Conference Booking Page Styling === */
-
-.booking-section {
-    max-width: 700px;
-    margin: 60px auto;
-    padding: 40px;
-    background-color: #ffffff;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
-    border-radius: 16px;
-    animation: fadeIn 0.8s ease-in-out;
-}
-
-.booking-section h1 {
-    text-align: center;
-    font-size: 32px;
-    margin-bottom: 30px;
-    color: #1e272e;
+    color: #222;
+    font-size: 1.65rem;
     font-weight: 700;
 }
 
-.booking-form label {
-    display: block;
-    margin-top: 20px;
-    font-size: 16px;
-    font-weight: 600;
-    color: #34495e;
+
+/* =========================================
+   HALL DETAILS
+========================================= */
+
+.hall-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+    margin-bottom: 22px;
 }
 
-.booking-form input {
-    width: 100%;
-    padding: 12px 15px;
-    margin-top: 8px;
-    border: 1px solid #ccc;
+.hall-details p {
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+
+    padding: 15px;
+
+    background: #faf8f3;
     border-radius: 10px;
-    font-size: 15px;
-    transition: border-color 0.3s;
+
+    color: #666;
+    font-size: 0.88rem;
 }
 
-.booking-form input:focus {
-    border-color: #3498db;
-    outline: none;
+.hall-details strong {
+    color: #333;
+    font-size: 0.82rem;
 }
 
-.booking-form button {
-    margin-top: 30px;
+.hall-details span:last-child {
+    color: #b58b3a;
+    font-weight: 700;
+}
+
+.detail-icon {
+    font-size: 1.2rem;
+    margin-bottom: 2px;
+}
+
+
+/* =========================================
+   DESCRIPTION
+========================================= */
+
+.hall-description {
+    margin-bottom: 25px;
+
+    color: #666;
+    font-size: 0.95rem;
+    line-height: 1.75;
+}
+
+
+/* =========================================
+   AMENITIES
+========================================= */
+
+.amenities-wrapper {
+    margin-bottom: 28px;
+}
+
+.amenities-wrapper h3 {
+    margin-bottom: 14px;
+
+    color: #333;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.amenities {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+
+    list-style: none;
+}
+
+.amenities li {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 8px;
+
+    color: #666;
+    font-size: 0.88rem;
+    line-height: 1.4;
+}
+
+.amenity-check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 20px;
+    height: 20px;
+
+    border-radius: 50%;
+
+    background: #b58b3a;
+    color: #ffffff;
+
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   BOOK BUTTON
+========================================= */
+
+.book-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
     width: 100%;
-    padding: 14px;
-    background-color: #e67e22;
-    color: white;
-    border: none;
-    font-size: 18px;
-    border-radius: 12px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: background 0.3s;
+    margin-top: auto;
+    padding: 15px 20px;
+
+    border-radius: 10px;
+
+    background: #222;
+    color: #ffffff;
+
+    font-size: 0.95rem;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease;
 }
 
-.booking-form button:hover {
-    background-color: #d35400;
+.book-btn span {
+    font-size: 1.25rem;
+
+    transition: transform 0.3s ease;
 }
 
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
+.book-btn:hover {
+    background: #b58b3a;
+    transform: translateY(-2px);
+}
+
+.book-btn:hover span {
+    transform: translateX(5px);
+}
+
+
+/* =========================================
+   BOTTOM CTA
+========================================= */
+
+.conference-cta {
+    margin-top: 80px;
+    padding: 55px 30px;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            135deg,
+            #222 0%,
+            #333 100%
+        );
+
+    border-radius: 18px;
+
+    color: #ffffff;
+}
+
+.conference-cta h2 {
+    margin-bottom: 15px;
+
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.conference-cta p {
+    max-width: 700px;
+    margin: 0 auto 28px;
+
+    color: #d8d8d8;
+    font-size: 0.98rem;
+    line-height: 1.7;
+}
+
+.cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 14px 25px;
+
+    border-radius: 9px;
+
+    background: #b58b3a;
+    color: #ffffff;
+
+    font-weight: 700;
+    text-decoration: none;
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease;
+}
+
+.cta-btn span {
+    transition: transform 0.3s ease;
+}
+
+.cta-btn:hover {
+    background: #c69a48;
+    transform: translateY(-2px);
+}
+
+.cta-btn:hover span {
+    transform: translateX(5px);
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .conference-section {
+        padding: 55px 25px 70px;
     }
-    to {
-        opacity: 1;
-        transform: translateY(0);
+
+    .hall-grid {
+        grid-template-columns: 1fr;
+        max-width: 750px;
+        margin: 0 auto;
+    }
+
+    .hall-image {
+        height: 360px;
+    }
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .conference-section {
+        padding: 40px 15px 55px;
+    }
+
+    .conference-header {
+        margin-bottom: 40px;
+    }
+
+    .conference-header h1 {
+        font-size: 2rem;
+    }
+
+    .conference-header p {
+        font-size: 0.92rem;
+        line-height: 1.7;
+    }
+
+    .hall-grid {
+        gap: 25px;
+    }
+
+    .hall-card {
+        border-radius: 14px;
+    }
+
+    .hall-image {
+        height: 240px;
+    }
+
+    .hall-info {
+        padding: 22px;
+    }
+
+    .hall-info h2 {
+        font-size: 1.4rem;
+    }
+
+    .hall-details {
+        grid-template-columns: 1fr;
+    }
+
+    .amenities {
+        grid-template-columns: 1fr;
+    }
+
+    .conference-cta {
+        margin-top: 55px;
+        padding: 40px 20px;
+        border-radius: 14px;
+    }
+
+    .conference-cta h2 {
+        font-size: 1.55rem;
+    }
+
+    .conference-cta p {
+        font-size: 0.9rem;
+    }
+}
+
+
+/* =========================================
+   SMALL PHONES
+========================================= */
+
+@media (max-width: 380px) {
+
+    .conference-section {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .hall-info {
+        padding: 18px;
+    }
+
+    .conference-header h1 {
+        font-size: 1.75rem;
+    }
+
+    .hall-image {
+        height: 210px;
     }
 }
